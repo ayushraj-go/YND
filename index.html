@@ -311,6 +311,76 @@ main.fresh>*:nth-child(3){animation-delay:.04s}main.fresh>*:nth-child(n+4){anima
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 
+/* ---------- how it works (the workflow page) ---------- */
+.nav{min-width:0;overflow-x:auto;scrollbar-width:none}
+.lede+.wf-stages{margin-top:28px}
+.wf-stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.wf-st{all:unset;box-sizing:border-box;cursor:pointer;min-width:0;background:#fff;border-radius:var(--r);padding:18px 20px 20px;display:flex;flex-direction:column;transition:transform .12s var(--ease),background .12s}
+.wf-st i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--wash);display:grid;place-items:center;font-weight:600;font-size:13.5px;margin-bottom:12px}
+.wf-st b{font-weight:600;font-size:16.5px;line-height:1.3}
+.wf-st span{font-size:13.5px;color:var(--ink2);line-height:1.4;margin-top:2px}
+.wf-st small{font-size:12.5px;color:var(--mut);margin-top:auto;padding-top:12px}
+.wf-st[aria-pressed=true]{background:var(--sky)}
+.wf-st[aria-pressed=true] i{background:#fff}
+.wf-st[aria-pressed=true] small{color:var(--ink2)}
+.wf-st:focus-visible{outline:3px solid var(--sky-d);outline-offset:3px}
+@media (hover:hover){.wf-st:hover{transform:translateY(-2px)}}
+.wf-s{display:grid;grid-template-columns:28px minmax(0,1fr) auto 56px;gap:2px 14px;align-items:center;padding:12px var(--px);border-top:1px solid var(--line)}
+.grp+.wf-s{border-top:0}
+.wf-n{font-size:13px;color:var(--mut);text-align:center;font-variant-numeric:tabular-nums}
+.wf-t{font-size:15px;font-weight:500;line-height:1.4}
+.wf-w{font-size:13px;color:var(--mut)}
+.wf-d{font-size:13px;color:var(--mut);text-align:right;white-space:nowrap}
+.wf-gate{display:flex;align-items:center;gap:16px;margin:12px var(--px) var(--px);padding:16px 18px;background:var(--sun);border-radius:var(--r2)}
+.wf-gate i{flex:none;width:16px;height:16px;margin:0 4px;transform:rotate(45deg);border-radius:4px;background:#fff;border:2px solid var(--dark)}
+.wf-gate b{display:block;font-weight:600;font-size:15px}
+.wf-gate span{font-size:13.5px;color:var(--ink2)}
+.wf-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0 var(--px) var(--px)}
+.wf-facts div{background:var(--wash);border-radius:var(--r2);padding:14px 16px;min-width:0}
+.wf-facts b{display:block;font-weight:700;font-size:26px;line-height:1.15;letter-spacing:-.02em}
+.wf-facts span{font-size:13px;color:var(--mut);line-height:1.35;display:block}
+.wf-team{display:flex;align-items:center;gap:12px;padding:8px var(--px);font-size:14.5px}
+.wf-team b{margin-left:auto;font-weight:500;font-size:13.5px;color:var(--mut);white-space:nowrap}
+.wf-team:last-child{padding-bottom:22px}
+.wf-roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:0 var(--px) var(--px)}
+.wf-roles>div{background:var(--wash);border-radius:var(--r2);padding:18px;min-width:0}
+.wf-roles h3{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15.5px}
+.wf-roles p{font-size:13.5px;color:var(--mut);margin-top:10px}
+.wf-roles ul{margin:6px 0 0;padding-left:18px;font-size:14px;color:var(--ink2)}
+.wf-roles li{margin-top:4px}
+.wf-rules{list-style:none;margin:0;padding:0 var(--px) 10px;counter-reset:r}
+.wf-rules li{counter-increment:r;display:grid;grid-template-columns:28px minmax(0,1fr);gap:2px 14px;align-items:start;padding:14px 0;border-top:1px solid var(--line)}
+.wf-rules li::before{content:counter(r);grid-row:span 2;width:28px;height:28px;border-radius:50%;background:var(--sky);display:grid;place-items:center;font-weight:600;font-size:13.5px}
+.wf-rules b{font-weight:500;font-size:15px;line-height:1.4}
+.wf-rules span{font-size:13.5px;color:var(--mut)}
+.wf-words{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0;padding:0 var(--px) var(--px)}
+.wf-words div{background:var(--wash);border-radius:var(--r2);padding:14px 16px;min-width:0}
+.wf-words dt{font-weight:600;font-size:15px}
+.wf-words dd{margin:2px 0 0;font-size:13.5px;color:var(--mut);line-height:1.45}
+@media (max-width:900px){.wf-words{grid-template-columns:minmax(0,1fr)}}
+@container (max-width:520px){
+  .wf-s{grid-template-columns:28px minmax(0,1fr) 56px}
+  .wf-s>.tag{grid-column:2;grid-row:2;justify-self:start;margin-top:4px}
+  .wf-s>.wf-x{display:none}
+  .wf-d{grid-column:3;grid-row:1}
+}
+@media (max-width:900px){.wf-roles{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- rules: who can do what ---------- */
+.rule{font-size:13.5px;color:var(--mut);line-height:1.45}
+.rq>.rule{grid-column:2/-1;margin-top:8px}
+.card>.rule{padding:0 var(--px) 22px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.more>.ta{flex-basis:100%;flex-wrap:wrap;gap:8px}
+.moves{display:flex;flex-wrap:wrap;gap:8px;padding:0 var(--px) 14px}
+.lg{display:grid;grid-template-columns:32px minmax(0,1fr);gap:0 14px;align-items:start;padding:12px var(--px);border-top:1px solid var(--line)}
+.lg b{display:block;font-weight:400;font-size:14.5px;line-height:1.45}
+.lg span{font-size:13px;color:var(--mut)}
+.who-t td:not(:first-child),.who-t th:not(:first-child){width:22%}
+.who-t td:first-child{font-weight:500}
+.who-t .no{color:var(--faint)}
+.who-t small{display:block;font-size:13px;color:var(--mut);margin-top:4px;line-height:1.4}
+
 /* ---------- nothing spills out of its box ---------- */
 .hero,.stat,.stats,.day,.dec,.card,.bento>*,.grid>*,.t>div,.rq>div,.pr>div,.ld>div,.note>div,.count,.six div{min-width:0}
 h1,h2,h3,p,.tt,.what,.nm,.chip,.stat span,.count span,.six span,.sub,.tm,td{overflow-wrap:anywhere}
@@ -386,11 +456,11 @@ const ago=n=>n===0?'today':n===-1?'yesterday':days(-n)+' ago';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* ---------- reference ---------- */
-const STAGES=['Concept','Prototype','Validation','Pilot','Launch'];
+const STAGES=['Idea','First build','Testing','Trial batch','Launch'];
 const DEPT={Sourcing:185,Electronics:258,'Test lab':205,Quality:332,Plant:24,Stores:95,Costing:45,Customer:222,'Our own team':0};
 const DEPTS=Object.keys(DEPT);
 const hue=d=>`--h:${DEPT[d]}${d==='Our own team'?';--s:0%':''}`;
-const REASONS={'Part or material late':'Sourcing','Test failed':'Our own team','Design changed':'Our own team','Waiting on another team':'','Customer changed something':'Customer','Customer has not approved':'Customer','Not enough people':'Our own team','Scope grew':'Our own team','No test slot':'Test lab','Certification':'Quality','Tooling':'Sourcing','Software':'Electronics','Someone on leave':'Our own team'};
+const REASONS={'Part or material late':'Sourcing','Test failed':'Our own team','Design changed':'Our own team','Waiting on another team':'','Customer changed something':'Customer','Customer has not approved':'Customer','Not enough people':'Our own team','The job got bigger':'Our own team','No test slot':'Test lab','Certification':'Quality','Tooling':'Sourcing','Software':'Electronics','Someone on leave':'Our own team'};
 const SIZE={S:1,M:2,L:4};
 const ROLES={eng:{id:'aarav',label:'Engineer',home:'My day',icon:'sun'},lead:{id:'kavita',label:'Team lead',home:'My team',icon:'users'},head:{id:'rajan',label:'R&D head',home:'Decisions',icon:'inbox'}};
 const IC={sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
@@ -410,39 +480,39 @@ let S={
  people:{aarav:['Aarav Mehta',215],neha:['Neha Joshi',335],imran:['Imran Khan',160],divya:['Divya Nair',28],sahil:['Sahil Verma',275],kavita:['Kavita Rao',190],rajan:['Rajan Iyer',12]},
  team:['aarav','neha','imran','divya','sahil'],
  projects:[
-  {id:'p1',upd:0,name:'Aero 3 TR outdoor unit',cust:'Own range',stage:1,ms:'Prototype sign-off',at:12,done:31,state:'active'},
-  {id:'p2',upd:-1,name:'Nimbus 1.5 TR inverter',cust:'Export customer',stage:2,ms:'Validation sign-off',at:6,done:22,state:'active'},
-  {id:'p3',upd:-2,name:'Glacier 1.5 TR window unit',cust:'Retail brand',stage:3,ms:'Pilot build',at:7,done:18,state:'active'},
-  {id:'p4',upd:-1,name:'Cascade 2 TR cassette',cust:'Own range',stage:1,ms:'Prototype sign-off',at:20,done:9,state:'active'},
-  {id:'p5',upd:-9,name:'Zephyr 1.5 TR split',cust:'Retail brand',stage:2,ms:'Star-rating test',at:-2,done:27,state:'active'},
-  {id:'p6',upd:-1,name:'Aero 5 TR outdoor unit',cust:'Own range',stage:0,ms:'Concept sign-off',at:2,done:19,state:'active'},
+  {id:'p1',upd:0,name:'Aero 3 TR outdoor unit',cust:'Own range',stage:1,ms:'First build check',at:12,done:31,state:'active'},
+  {id:'p2',upd:-1,name:'Nimbus 1.5 TR inverter',cust:'Export customer',stage:2,ms:'Testing check',at:6,done:22,state:'active'},
+  {id:'p3',upd:-2,name:'Glacier 1.5 TR window unit',cust:'Retail brand',stage:3,ms:'Trial batch build',at:7,done:18,state:'active'},
+  {id:'p4',upd:-1,name:'Cascade 2 TR cassette',cust:'Own range',stage:1,ms:'First build check',at:20,done:9,state:'active'},
+  {id:'p5',upd:-9,name:'Zephyr 1.5 TR split',cust:'Retail brand',stage:2,ms:'Energy rating test',at:-2,done:27,state:'active'},
+  {id:'p6',upd:-1,name:'Aero 5 TR outdoor unit',cust:'Own range',stage:0,ms:'Idea check',at:2,done:19,state:'active'},
   {id:'p7',upd:-16,name:'Polar 2.5 TR heat pump',cust:'Own range',stage:1,ms:'Coil samples',at:16,done:12,state:'hold',why:'Tools rusted in storage. Waiting for a repair quote.'}
  ],
  tasks:[
-  {id:'t1',p:'p1',o:'aarav',t:'Balance the prototype in the test chamber',comm:-3,fc:-3,size:'M'},
-  {id:'t2',p:'p2',o:'aarav',t:'Close validation findings with Quality',comm:-1,fc:-1,size:'L'},
+  {id:'t1',p:'p1',o:'aarav',t:'Tune the first unit in the test room',comm:-3,fc:-3,size:'M'},
+  {id:'t2',p:'p2',o:'aarav',t:'Close the test findings with Quality',comm:-1,fc:-1,size:'L'},
   {id:'t3',p:'p1',o:'aarav',t:'Record the pipe vibration test',comm:0,fc:0,size:'S'},
   {id:'t4',p:'p1',o:'aarav',t:'Send control settings to Electronics',comm:0,fc:0,size:'S'},
   {id:'t5',p:'p1',o:'aarav',t:'Draft the first parts list',comm:2,fc:2,size:'M'},
   {id:'t6',p:'p2',o:'aarav',t:'Write the assembly guide for the line',comm:3,fc:3,size:'M'},
-  {id:'t7',p:'p1',o:'aarav',t:'Fill in the failure-review checklist',comm:4,fc:4,size:'S'},
-  {id:'t8',p:'p1',o:'aarav',t:'Fit the compressor on prototype 2',comm:-2,fc:3,size:'M',req:'r1'},
-  {id:'t9',p:'p2',o:'aarav',t:'Sign off control software on the test unit',comm:1,fc:8,size:'M',req:'r2'},
+  {id:'t7',p:'p1',o:'aarav',t:'Fill in the what-could-fail checklist',comm:4,fc:4,size:'S'},
+  {id:'t8',p:'p1',o:'aarav',t:'Fit the compressor on unit 2',comm:-2,fc:3,size:'M',req:'r1'},
+  {id:'t9',p:'p2',o:'aarav',t:'Approve the control software on the test unit',comm:1,fc:8,size:'M',req:'r2'},
   {id:'t10',p:'p3',o:'neha',t:'Get the final label artwork approved',comm:-6,fc:1,size:'S',req:'r3'},
   {id:'t11',p:'p3',o:'neha',t:'Review and sign the final parts list',comm:1,fc:1,size:'M'},
-  {id:'t12',p:'p5',o:'neha',t:'Re-run the efficiency test after the capillary change',comm:-2,fc:5,size:'L'},
-  {id:'t13',p:'p2',o:'neha',t:'Witness the transport drop test',comm:-4,fc:-4,size:'M'},
-  {id:'t14',p:'p3',o:'neha',t:'Prepare the pilot decision sheet',comm:5,fc:5,size:'M'},
+  {id:'t12',p:'p5',o:'neha',t:'Re-run the efficiency test after the pipe change',comm:-2,fc:5,size:'L'},
+  {id:'t13',p:'p2',o:'neha',t:'Watch the transport drop test',comm:-4,fc:-4,size:'M'},
+  {id:'t14',p:'p3',o:'neha',t:'Prepare the trial batch decision sheet',comm:5,fc:5,size:'M'},
   {id:'t15',p:'p4',o:'imran',t:'3D model of piping and sheet metal',comm:-1,fc:-1,size:'M'},
-  {id:'t16',p:'p4',o:'imran',t:'Design risk review',comm:3,fc:3,size:'M'},
+  {id:'t16',p:'p4',o:'imran',t:'Check what could go wrong in the design',comm:3,fc:3,size:'M'},
   {id:'t17',p:'p4',o:'imran',t:'Raise the order for the 10-pole compressor',comm:-1,fc:4,size:'S',req:'r4'},
-  {id:'t19',p:'p1',o:'divya',t:'Witness the noise test',comm:1,fc:6,size:'M',req:'r5'},
+  {id:'t19',p:'p1',o:'divya',t:'Watch the noise test',comm:1,fc:6,size:'M',req:'r5'},
   {id:'t20',p:'p5',o:'divya',t:'Confirm the build date with the plant',comm:4,fc:4,size:'S',req:'r7'}
  ],
  requests:[
-  {id:'r1',p:'p1',dept:'Sourcing',by:'aarav',t:'Compressor samples for prototype 2',raised:-9,promised:2,open:true},
+  {id:'r1',p:'p1',dept:'Sourcing',by:'aarav',t:'Compressor samples for unit 2',raised:-9,promised:2,open:true},
   {id:'r2',p:'p2',dept:'Electronics',by:'aarav',t:'Tested control software for the test unit',raised:-4,promised:null,open:true},
-  {id:'r3',p:'p3',dept:'Customer',by:'neha',t:'Sign-off on the final label artwork',raised:-12,promised:-3,open:true},
+  {id:'r3',p:'p3',dept:'Customer',by:'neha',t:'A yes on the final label artwork',raised:-12,promised:-3,open:true},
   {id:'r4',p:'p4',dept:'Sourcing',by:'imran',t:'Price approval for the 10-pole compressor',raised:-6,promised:-1,open:true},
   {id:'r5',p:'p1',dept:'Test lab',by:'divya',t:'A slot in the noise room',raised:-3,promised:6,open:true},
   {id:'r6',p:'p2',dept:'Quality',by:'neha',t:'Joint build check of the test unit',raised:-2,promised:1,open:true},
@@ -451,27 +521,36 @@ let S={
  ledger:[
   {t:'First trial of the grille tool',p:'p3',from:-20,to:-11,reason:'Tooling',dept:'Sourcing',by:'neha',on:-19},
   {t:'Get the final label artwork approved',p:'p3',from:-6,to:1,reason:'Customer has not approved',dept:'Customer',by:'neha',on:-5},
-  {t:'Fit the compressor on prototype 2',p:'p1',from:-2,to:3,reason:'Part or material late',dept:'Sourcing',by:'aarav',on:-4},
-  {t:'Witness the noise test',p:'p1',from:1,to:6,reason:'No test slot',dept:'Test lab',by:'divya',on:-3},
-  {t:'Re-run the efficiency test after the capillary change',p:'p5',from:-2,to:5,reason:'Test failed',dept:'Our own team',by:'neha',on:-2},
-  {t:'Sign off control software on the test unit',p:'p2',from:1,to:8,reason:'Software',dept:'Electronics',by:'aarav',on:-1},
+  {t:'Fit the compressor on unit 2',p:'p1',from:-2,to:3,reason:'Part or material late',dept:'Sourcing',by:'aarav',on:-4},
+  {t:'Watch the noise test',p:'p1',from:1,to:6,reason:'No test slot',dept:'Test lab',by:'divya',on:-3},
+  {t:'Re-run the efficiency test after the pipe change',p:'p5',from:-2,to:5,reason:'Test failed',dept:'Our own team',by:'neha',on:-2},
+  {t:'Approve the control software on the test unit',p:'p2',from:1,to:8,reason:'Software',dept:'Electronics',by:'aarav',on:-1},
   {t:'Raise the order for the 10-pole compressor',p:'p4',from:-1,to:4,reason:'Waiting on another team',dept:'Sourcing',by:'imran',on:-1}
  ],
  approvals:[
   {id:'a1',task:'t12',from:-2,to:5,reason:'Test failed',by:'neha',goes:'head',on:-2},
   {id:'a2',task:'t15',from:-1,to:2,reason:'Not enough people',by:'imran',goes:'lead',on:0}
  ],
- gates:[{id:'g1',p:'p6',by:'kavita',on:-1,note:'All 19 concept activities are ticked and the customer has approved the specification.'}],
+ gates:[{id:'g1',p:'p6',by:'kavita',on:-1,note:'All 19 idea steps are ticked and the customer has said yes to the plan.'}],
  notices:[
-  {id:'n1',t:'Electronics has not answered a request for 4 days',s:'Nimbus 1.5 TR inverter will miss its Validation sign-off because of it.',go:'#/blockers'},
-  {id:'n2',t:'Aarav Mehta has one and a half weeks of work this week',s:'He is on two projects that both have a gate in the next two weeks.',go:'#/'}
+  {id:'n1',t:'Electronics has not answered a request for 4 days',s:'Nimbus 1.5 TR inverter will be late for its Testing check because of it.',go:'#/blockers'},
+  {id:'n2',t:'Aarav Mehta has one and a half weeks of work this week',s:'He is on two projects that both have a checkpoint in the next two weeks.',go:'#/'}
+ ],
+ skips:[],
+ log:[
+  {p:'p1',who:'kavita',t:'Started the project.',on:-48},{p:'p1',who:'rajan',t:'Idea check passed. Moved to First build.',on:-21},
+  {p:'p2',who:'kavita',t:'Started the project.',on:-90},{p:'p2',who:'rajan',t:'First build check passed. Moved to Testing.',on:-30},
+  {p:'p3',who:'kavita',t:'Started the project.',on:-120},{p:'p3',who:'rajan',t:'Testing check passed, with some things to fix. Moved to Trial batch.',on:-14},
+  {p:'p4',who:'kavita',t:'Started the project.',on:-25},{p:'p5',who:'kavita',t:'Started the project.',on:-80},
+  {p:'p6',who:'kavita',t:'Started the project.',on:-30},{p:'p6',who:'kavita',t:'Asked for the Idea check.',on:-1},
+  {p:'p7',who:'kavita',t:'Started the project.',on:-60},{p:'p7',who:'rajan',t:'Put the project on hold.',on:-16}
  ],
  seq:100
 };
 
 /* ---------- changes are kept in this browser (localStorage), nothing leaves the machine ---------- */
-const KEY='stageline-demo-v1';
-try{const sv=JSON.parse(localStorage.getItem(KEY)||'null');if(sv&&sv.projects&&sv.tasks)S=sv}catch(e){}
+const KEY='stageline-demo-v3';
+try{const sv=JSON.parse(localStorage.getItem(KEY)||'null');if(sv&&sv.projects&&sv.tasks&&sv.log&&sv.skips)S=sv}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 document.getElementById('reset').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}location.hash='#/';location.reload()};
 
@@ -496,12 +575,16 @@ function status(p){
 }
 function holding(p){
   if(p.state!=='active')return p.why||'';
-  if(S.gates.some(g=>g.p===p.id))return'Waiting for the gate decision';
+  if(S.gates.some(g=>g.p===p.id))return'Waiting for the R&D head to decide';
   const rs=S.requests.filter(r=>r.open&&r.p===p.id);
   if(rs.length){const r=[...rs].sort((a,b)=>a.raised-b.raised)[0];return'Waiting on '+r.dept+(rs.length>1?' and '+(rs.length-1)+' more':'')}
   const late=openTasks().filter(t=>t.p===p.id&&t.comm<0).length;
   return late?late+(late===1?' task late':' tasks late'):'Nothing is holding it';
 }
+/* who is allowed to do what (the same rules are printed on the How it works page) */
+const isLead=()=>S.role==='lead',isHead=()=>S.role==='head';
+const mayReq=r=>r.by===me()||isLead();
+const nextStage=p=>Math.min(4,p.stage+(p.skip&&p.stage===0?2:1));
 const load=id=>openTasks().filter(t=>t.o===id&&t.fc<=7).reduce((s,t)=>s+SIZE[t.size],0);
 const pill=s=>`<span class="tag ${({bad:'r',warn:'a',ok:'ok'})[s.k]||''}">${esc(s.w)}</span>`;
 const fresh=p=>p.upd<=-7?`<span class="stale">No update for ${days(-p.upd)}</span>`:'Updated '+ago(p.upd);
@@ -510,7 +593,7 @@ const track=(p,mini)=>`<div class="track${mini?' mini':''}" role="img" aria-labe
 /* ---------- actions (each can be undone) ---------- */
 let undoSnap=null,toastTimer;const openRows=new Set();
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-function act(fn,msg,pid){undoSnap=JSON.stringify(S);fn();if(pid&&P(pid))P(pid).upd=0;render(true);
+function act(fn,msg,pid){undoSnap=JSON.stringify(S);const who=me();fn();if(pid&&P(pid)){P(pid).upd=0;S.log.push({p:pid,who,t:msg,on:0})}render(true);
   document.getElementById('toast-msg').textContent=msg;const t=document.getElementById('toast');t.hidden=true;void t.offsetWidth;t.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.hidden=true,6000)}
 document.getElementById('undo').onclick=()=>{if(undoSnap){S=JSON.parse(undoSnap);undoSnap=null;document.getElementById('toast').hidden=true;render(true)}};
 
@@ -535,7 +618,9 @@ function moreOf(t){
   const hist=S.ledger.filter(l=>l.t===t.t),sz={S:'Small · 1 point',M:'Medium · 2 points',L:'Large · 4 points'}[t.size];
   return`<dl class="more"><div><dt>Original plan</dt><dd>${fmtS(baseOf(t))}</dd></div><div><dt>Promised</dt><dd>${fmtS(t.comm)}</dd></div>
    <div><dt>Now expected</dt><dd class="${eff(t)>t.comm?'r':''}">${fmtS(eff(t))}${eff(t)>t.comm?' (+'+(eff(t)-t.comm)+')':''}</dd></div><div><dt>Size</dt><dd>${sz}</dd></div>
-   <div class="hist">${hist.length?hist.map(l=>`Moved ${days(l.to-l.from)} on ${fmtS(l.on)}: ${esc(l.reason.toLowerCase())}, booked to ${esc(l.dept)}.`).join('<br>'):'This date has never moved.'}</div></dl>`;
+   <div class="hist">${hist.length?hist.map(l=>`Moved ${days(l.to-l.from)} on ${fmtS(l.on)}: ${esc(l.reason.toLowerCase())}, caused by ${esc(l.dept)}.`).join('<br>'):'This date has never moved.'}</div>
+   <div><dt>Given by</dt><dd>${esc(name(t.by||'kavita'))}</dd></div>
+   ${!t.done&&(isLead()||isHead())?`<div class="ta"><button class="btn sm" data-a="reassign" data-id="${t.id}">Give to someone else</button>${isLead()&&!blocked(t)?`<button class="btn sm" data-a="block" data-id="${t.id}">Ask another team</button>`:''}</div>`:''}</dl>`;
 }
 function taskRow(t,o={}){
   const p=P(t.p),mine=t.o===me()&&!t.done,[cls,due,sub]=dueOf(t),open=openRows.has(t.id),sep='<span class="sep">·</span>';
@@ -551,7 +636,7 @@ function reqRow(r,wide){
   return`<div class="rq">${dav(r.dept)}<div><div class="what">${esc(r.t)}</div>
     <div class="sub">${esc(r.dept)} · for <a href="#/project/${p.id}">${esc(p.name)}</a> · ${esc(first(r.by))} asked ${ago(r.raised)}</div></div>
     <span class="tag ${st[0]||'w'}">${st[1]}</span>
-    <div class="ta"><button class="btn" data-a="reqdate" data-id="${r.id}">${ic('cal')}${r.promised===null?'Enter their date':'Change date'}</button><button class="btn ink" data-a="delivered" data-id="${r.id}">${ic('check')}They delivered</button></div></div>`;
+    ${mayReq(r)?`<div class="ta"><button class="btn" data-a="reqdate" data-id="${r.id}">${ic('cal')}${r.promised===null?'Enter their date':'Change date'}</button><button class="btn ink" data-a="delivered" data-id="${r.id}">${ic('check')}They delivered</button></div>`:`<div class="rule">Only ${esc(first(r.by))} or the team lead can update this.</div>`}</div>`;
 }
 
 /* ---------- engineer ---------- */
@@ -568,7 +653,7 @@ function homeEng(){
   const myP=new Set(mine.filter(t=>!t.done).map(t=>t.p));
   const week=[...Array(7)].map((_,i)=>{const d=dt(i),wd=d.getDay(),ts=mine.filter(t=>!t.done&&t.fc===i),gs=S.projects.filter(x=>x.state==='active'&&x.at===i&&myP.has(x.id));
     return`<div class="day${i===0?' today':''}${wd===0||wd===6?' off':''}"><div class="d"><span>${i===0?'Today':d.toLocaleDateString('en-GB',{weekday:'short'})}</span><b>${d.getDate()}</b></div>
-     ${ts.slice(0,3).map(t=>`<span class="chip${blocked(t)?' wait':''}"><span>${esc(t.t)}</span></span>`).join('')}${ts.length>3?`<div class="none">+${ts.length-3} more</div>`:''}${gs.map(x=>`<span class="chip gate"><span>Gate: ${esc(x.ms)}</span></span>`).join('')}${!ts.length&&!gs.length?'<div class="none">Free</div>':''}</div>`}).join('');
+     ${ts.slice(0,3).map(t=>`<span class="chip${blocked(t)?' wait':''}"><span>${esc(t.t)}</span></span>`).join('')}${ts.length>3?`<div class="none">+${ts.length-3} more</div>`:''}${gs.map(x=>`<span class="chip gate"><span>Checkpoint: ${esc(x.ms)}</span></span>`).join('')}${!ts.length&&!gs.length?'<div class="none">Free</div>':''}</div>`}).join('');
   return`<div class="eyebrow">${eyebrow()}</div><h1>${greet()}, ${first(me())}.</h1>
   <p class="lede">${total?`You have finished <b>${done.length}</b> of the <b>${total}</b> ${total===1?'thing':'things'} that need doing today.`:'Nothing is due today.'}</p>
   <div class="bento">${hero}<div class="stats">
@@ -604,7 +689,7 @@ function homeLead(){
     ${card('Waiting for your OK',appr.length?appr.map(approvalRow).join(''):empty('Nothing to approve.'),{count:appr.length})}
     ${card('Past the promised date',late.length?rows(late.map(t=>taskRow(t,{owner:1}))):empty('Nobody is late.'),{count:late.length,hint:'Oldest first'})}
    </div><div class="stack">
-    ${card('Your people this week',people,{hint:'10 points is a normal week'})}
+    ${card('Your people this week',people,{hint:'A full week is 10 points'})}
     ${bad.length?card('Other teams holding you up',bad.map(r=>reqRow(r)).join(''),{count:bad.length,hint:'<a href="#/blockers">See all</a>'}):''}
   </div></div>`;
 }
@@ -612,21 +697,24 @@ function homeLead(){
 /* ---------- R&D head ---------- */
 const projMini=p=>`<a class="pr mini" href="#/project/${p.id}"><div><div class="nm">${esc(p.name)}</div><div class="sub">${esc(p.ms)} · ${fmtS(p.at)} · ${esc(holding(p))}</div></div>${pill(status(p))}</a>`;
 function homeHead(){
-  const appr=S.approvals.filter(a=>a.goes==='head'),open=openTasks(),red=S.projects.filter(p=>status(p).k==='bad'),needs=appr.length+S.gates.length;
-  const gates=S.gates.map(g=>{const p=P(g.p);return`<div class="dec"><span class="kind">Gate review</span><h3>${esc(p.name)}: leave ${STAGES[p.stage]}?</h3>
+  const appr=S.approvals.filter(a=>a.goes==='head'),open=openTasks(),red=S.projects.filter(p=>status(p).k==='bad'),needs=appr.length+S.gates.length+S.skips.length;
+  const gates=S.gates.map(g=>{const p=P(g.p);return`<div class="dec"><span class="kind">Checkpoint</span><h3>Is ${esc(p.name)} ready to leave ${STAGES[p.stage]}?</h3>
     <p>${esc(g.note)} ${esc(first(g.by))} asked ${ago(g.on)}.</p>${track(p)}
-    <div class="ta"><button class="btn brand" data-a="gate" data-d="go" data-id="${g.id}">${ic('arrow')}Go to ${STAGES[p.stage+1]}</button>
-      <button class="btn" data-a="gate" data-d="cond" data-id="${g.id}">Go with conditions</button><button class="btn" data-a="gate" data-d="hold" data-id="${g.id}">Hold</button>
-      <button class="btn" data-a="gate" data-d="redo" data-id="${g.id}">Redo the stage</button><button class="btn danger" data-a="gate" data-d="stop" data-id="${g.id}">Stop project</button></div></div>`}).join('');
+    <div class="ta"><button class="btn brand" data-a="gate" data-d="go" data-id="${g.id}">${ic('arrow')}Go to ${STAGES[nextStage(p)]}</button>
+      <button class="btn" data-a="gate" data-d="cond" data-id="${g.id}">Go, but fix some things</button><button class="btn" data-a="gate" data-d="hold" data-id="${g.id}">Pause</button>
+      <button class="btn" data-a="gate" data-d="redo" data-id="${g.id}">Do the stage again</button><button class="btn danger" data-a="gate" data-d="stop" data-id="${g.id}">Stop project</button></div></div>`}).join('');
+  const skips=S.skips.map(k=>{const p=P(k.p);return`<div class="dec"><span class="kind">Skip a stage</span><h3>Can ${esc(p.name)} skip First build?</h3>
+    <p>${esc(first(k.by))} says this is a small change to a product we already make, so it can go from Idea straight to Testing. Only you can allow that.</p>
+    <div class="ta"><button class="btn brand" data-a="skip" data-d="yes" data-id="${k.id}">${ic('check')}Yes, skip it</button><button class="btn" data-a="skip" data-d="no" data-id="${k.id}">No, do every stage</button></div></div>`}).join('');
   const notes=S.notices.map(x=>`<div class="note">${ic('alert')}<div><b>${esc(x.t)}</b><p>${esc(x.s)}</p></div>
     <div class="ta"><a class="btn" href="${x.go}" ${x.go==='#/'?'data-a="asLead"':''}>Look</a><button class="btn" data-a="seen" data-id="${x.id}">Got it</button></div></div>`).join('');
   return`<div class="eyebrow">${eyebrow()}</div><h1>${greet()}, ${first(me())}.</h1>
-  <p class="lede">${say([n(needs,'decision is waiting for you','decisions are waiting for you','a'),n(red.length,'project will miss its next gate','projects will miss their next gate','r')])}</p>
-  <section class="card six"><div class="b"><b>${needs}</b><span>need you</span></div><div class="r"><b>${red.length}</b><span>projects late</span></div><div class="r"><b>${open.filter(t=>t.comm<0).length}</b><span>tasks late</span></div><div><b>${S.requests.filter(r=>r.open).length}</b><span>waiting on others</span></div><div><b>${open.filter(t=>t.fc>=0&&t.fc<=7).length}</b><span>due this week</span></div><div><b>${open.length}</b><span>open tasks</span></div></section>
+  <p class="lede">${say([n(needs,'decision is waiting for you','decisions are waiting for you','a'),n(red.length,'project will be late for its next checkpoint','projects will be late for their next checkpoint','r')])}</p>
+  <section class="card six"><div class="b"><b>${needs}</b><span>need your decision</span></div><div class="r"><b>${red.length}</b><span>projects late</span></div><div class="r"><b>${open.filter(t=>t.comm<0).length}</b><span>tasks late</span></div><div><b>${S.requests.filter(r=>r.open).length}</b><span>waiting on others</span></div><div><b>${open.filter(t=>t.fc>=0&&t.fc<=7).length}</b><span>due this week</span></div><div><b>${open.length}</b><span>open tasks</span></div></section>
   <div class="grid g-2"><div class="stack">
-    ${card('Decisions waiting for you',needs?gates+appr.map(approvalRow).join(''):empty('Nothing is waiting for you.','Gate reviews and date approvals show up here.'),{count:needs})}
+    ${card('Decisions waiting for you',needs?gates+skips+appr.map(approvalRow).join(''):empty('Nothing is waiting for you.','Checkpoints and date changes show up here.'),{count:needs})}
    </div><div class="stack">
-    ${card('Will miss their next gate',red.length?red.map(projMini).join(''):empty('No project is late.'),{count:red.length})}
+    ${card('Running late',red.length?red.map(projMini).join(''):empty('No project is late.'),{count:red.length})}
     ${S.notices.length?card('You should know',notes,{count:S.notices.length,hint:'Sent automatically'}):''}
   </div></div>`;
 }
@@ -643,29 +731,39 @@ function runway(ps){
    ${ps.map(p=>{const s=status(p),last=lastOf(p),g=Math.max(p.at,0);
     return`<div class="rw-row"><a class="nm" href="#/project/${p.id}">${esc(p.name)}</a><div class="rw-lane">${grid}
      <span class="rw-bar" style="left:0;width:${x(Math.min(last,g))}%"></span>${last>g?`<span class="rw-bar over" style="left:${x(g)}%;width:${x(last)-x(g)}%"></span>`:''}
-     <span class="rw-gate ${s.k}" style="left:${x(g)}%" title="${esc(p.ms)}"></span><span class="rw-lab" style="left:${x(Math.max(last,g))}%">${p.at<0?'gate was '+days(-p.at)+' ago':esc(p.ms)+' · '+fmtS(p.at)}</span></div></div>`}).join('')}
-   <div class="legend"><span><i style="width:22px;height:8px;border-radius:4px;background:var(--sky)"></i>Work still to finish</span><span><i style="width:11px;height:11px;border-radius:3px;transform:rotate(45deg);background:var(--mint);box-shadow:inset 0 0 0 2px var(--ink)"></i>The gate</span><span><i style="width:22px;height:8px;border-radius:4px;background:var(--coral)"></i>Work that runs past the gate</span></div></div>`;
+     <span class="rw-gate ${s.k}" style="left:${x(g)}%" title="${esc(p.ms)}"></span><span class="rw-lab" style="left:${x(Math.max(last,g))}%">${p.at<0?'checkpoint was '+days(-p.at)+' ago':esc(p.ms)+' · '+fmtS(p.at)}</span></div></div>`}).join('')}
+   <div class="legend"><span><i style="width:22px;height:8px;border-radius:4px;background:var(--sky)"></i>Work still to finish</span><span><i style="width:11px;height:11px;border-radius:3px;transform:rotate(45deg);background:var(--mint);box-shadow:inset 0 0 0 2px var(--ink)"></i>The checkpoint</span><span><i style="width:22px;height:8px;border-radius:4px;background:var(--coral)"></i>Work that will be late</span></div></div>`;
 }
 function projects(){
   const order={bad:0,warn:1,ok:2,off:3},ps=[...S.projects].sort((a,b)=>order[status(a).k]-order[status(b).k]),c=k=>ps.filter(p=>status(p).k===k).length;
   return`<div class="eyebrow">${S.projects.length} projects</div><h1>Projects</h1>
-  <p class="lede">${say([n(c('bad'),'is late','are late','r'),n(c('warn'),'is at risk','are at risk','a'),n(c('ok'),'is on track','are on track')])} The status is worked out from the dates. Nobody sets it by hand.</p>
-  <div class="grid">${card('Will the work finish before the gate?',runway(ps.filter(p=>p.state==='active')),{hint:'Next 5 weeks'})}
-  ${card('All projects',ps.map(projRow).join(''),{hint:'Worst first'})}</div>`;
+  <p class="lede">${say([n(c('bad'),'is late','are late','r'),n(c('warn'),'is at risk','are at risk','a'),n(c('ok'),'is on track','are on track')])} The app works this out from the dates. Nobody types it in.</p>
+  <div class="grid">${card('Will the work finish in time?',runway(ps.filter(p=>p.state==='active')),{hint:'Next 5 weeks'})}
+  ${card('All projects',ps.map(projRow).join(''),{hint:isLead()?'<button class="btn sm brand" data-a="newproj">Start a project</button>':'Worst first'})}</div>`;
 }
 function project(id){
   const p=P(id);if(!p)return projects();
   const s=status(p),ts=S.tasks.filter(t=>t.p===id),open=ts.filter(t=>!t.done).sort((a,b)=>a.fc-b.fc),done=ts.filter(t=>t.done);
   const rs=S.requests.filter(r=>r.open&&r.p===id),led=S.ledger.filter(l=>l.p===id),lost=led.reduce((x,l)=>x+l.to-l.from,0),gate=S.gates.find(g=>g.p===id);
   const cnt=p.state!=='active'?'':p.at<0?`<div class="count bad"><b>${-p.at}</b><span>${-p.at===1?'day':'days'} since the ${esc(p.ms)} was due</span></div>`:`<div class="count"><b>${p.at}</b><span>${p.at===1?'day':'days'} to the ${esc(p.ms)} on ${fmtS(p.at)}</span></div>`;
+  const skipAsk=S.skips.find(x=>x.p===id);
+  const moves=p.state==='stopped'?'<p class="rule">This project is stopped. Nothing more can be done here.</p>'
+   :p.state==='hold'?(isHead()?`<div class="moves"><button class="btn brand" data-a="resume" data-id="${id}">Start it again</button></div><p class="rule">Only the R&amp;D head can restart a paused project.</p>`:'<p class="rule">This project is paused. Only the R&amp;D head can start it again.</p>')
+   :isLead()?`<div class="moves"><button class="btn brand" data-a="newtask" data-id="${id}">Add a task</button><button class="btn" data-a="askgate" data-id="${id}" ${open.length||gate||!ts.length?'disabled':''}>Ask for the checkpoint</button></div>
+      <p class="rule">${gate?'The checkpoint has been asked for. The R&amp;D head decides.':!ts.length?'This stage has no tasks yet. Add the tasks first.':open.length?`You can ask for the checkpoint when every task is ticked. ${open.length} ${open.length===1?'is':'are'} still open.`:'Every task is ticked. You can ask for the checkpoint now.'}${skipAsk?' Skipping First build is waiting for the R&amp;D head.':''}</p>`
+   :isHead()?`<p class="rule">${gate?'The checkpoint is waiting for you on your Decisions page.':'The team lead asks for the checkpoint when every task is ticked. Then you decide.'} Open a task to give it to someone else.</p>`
+   :'<p class="rule">Only the team lead can add tasks and ask for the checkpoint. You tick your own tasks and say when you are stuck.</p>';
+  const lg=S.log.filter(l=>l.p===id).reverse();
   return`<a class="back" href="#/projects">${ic('left')}All projects</a>
   <section class="card phead"><div class="top"><div><div class="eyebrow">${esc(p.cust)} · ${fresh(p)}</div><h1>${esc(p.name)}</h1><div class="state">${pill(s)}${p.state!=='active'?`<span>${esc(p.why||'')}</span>`:''}</div></div>${cnt}</div>
-   ${track(p)}${p.state==='stopped'?'':`<div class="prog"><div style="width:${(p.done+done.length)/(p.done+ts.length)*100}%"></div></div><p class="progt">${p.done+done.length} of ${p.done+ts.length} activities done in the ${STAGES[p.stage].toLowerCase()} stage.</p>`}</section>
+   ${track(p)}${p.state==='stopped'?'':`<div class="prog"><div style="width:${(p.done+done.length)/(p.done+ts.length||1)*100}%"></div></div><p class="progt">${p.done+done.length} of ${p.done+ts.length} steps done in the ${STAGES[p.stage].toLowerCase()} stage.</p>`}</section>
   <div class="grid g-2"><div class="stack">
    ${card('Work left in this stage',open.length?rows(open.map(t=>taskRow(t,{owner:1}))):empty('All done.'),{count:open.length,hint:'Click a task to see its dates'})}
    ${card('Every date that moved',led.length?ledger(led,false):empty('No date has moved on this project.'),{hint:led.length?days(lost)+' lost':''})}
   </div><div class="stack">
-   ${p.state==='active'?card('What is stopping the gate',rs.length?rs.map(r=>reqRow(r)).join(''):empty(gate?'Only the decision.':'No other team is holding it.',gate?'It is waiting for the R&D head.':open.length?'The open work is all that is left.':'Everything in this stage is done.'),{count:rs.length}):''}
+   ${p.state==='active'?card('What is holding it up',rs.length?rs.map(r=>reqRow(r)).join(''):empty(gate?'Only the decision.':'No other team is holding it.',gate?'It is waiting for the R&D head.':open.length?'The open work is all that is left.':'Everything in this stage is done.'),{count:rs.length}):''}
+   ${card('What can be done here',moves)}
+   ${card('What happened, and who did it',lg.length?lg.map(l=>`<div class="lg">${av(l.who)}<div><b>${esc(l.t)}</b><span>${esc(name(l.who))} · ${ago(l.on)}</span></div></div>`).join(''):empty('Nothing yet.'),{count:lg.length})}
   </div></div>`;
 }
 
@@ -675,27 +773,91 @@ function blockers(){
   const rank=r=>r.promised===null?-999:r.promised,b=r=>-r.raised<=2?0:-r.raised<=7?1:2;
   const heat=Object.entries(by).sort((a,c)=>c[1].length-a[1].length).map(([d,a])=>`<div class="dn">${dav(d)}<span>${esc(d)}</span></div>${[0,1,2].map(i=>{const c=a.filter(r=>b(r)===i).length;return`<div class="cell ${c?'l'+Math.min(3,c+i):''}">${c||'·'}</div>`}).join('')}<div class="tot">${a.length}</div>`).join('');
   const worst=open.filter(r=>r.promised===null||r.promised<0).length;
-  return`<div class="eyebrow">Requests to other departments</div><h1>Waiting on others</h1>
-  <p class="lede">${open.length?`We are waiting on <b>${open.length}</b> ${open.length===1?'thing':'things'} from other teams${worst?`, and <b class="r">${worst}</b> ${worst===1?'has':'have'} no date we can trust`:''}. They do not log in here, so we type in the date they promise.`:'We are not waiting on any other team.'}</p>
-  <div class="grid g-2"><div class="stack">${card('Every open request',open.length?[...open].sort((a,c)=>rank(a)-rank(c)).map(r=>reqRow(r)).join(''):empty('No open requests.'),{count:open.length,hint:'Least reliable first'})}</div>
+  return`<div class="eyebrow">Things we asked other teams for</div><h1>Waiting on others</h1>
+  <p class="lede">${open.length?`We are waiting on <b>${open.length}</b> ${open.length===1?'thing':'things'} from other teams${worst?`, and <b class="r">${worst}</b> ${worst===1?'has':'have'} no date we can trust`:''}. Other teams do not use this app, so we type in the date they promise.`:'We are not waiting on any other team.'}</p>
+  <div class="grid g-2"><div class="stack">${card('Every open request',open.length?[...open].sort((a,c)=>rank(a)-rank(c)).map(r=>reqRow(r)).join(''):empty('No open requests.'),{count:open.length,hint:'Most worrying first'})}</div>
   <div class="stack">${open.length?card('Who is holding us, and for how long',`<div class="heat"><span></span><span class="hh">0–2 days</span><span class="hh">3–7 days</span><span class="hh">8+ days</span><span class="hh" style="text-align:right">All</span>${heat}</div>`):''}</div></div>`;
 }
 
 /* ---------- delays ---------- */
 function ledger(rws,withP=true){
-  return`<div class="tablewrap"><table><thead><tr><th>When</th><th>Task</th><th>Moved</th><th>Lost</th><th>Reason</th><th>Booked to</th><th>By</th></tr></thead><tbody>${
+  return`<div class="tablewrap"><table><thead><tr><th>When</th><th>Task</th><th>Moved</th><th>Lost</th><th>Reason</th><th>Caused by</th><th>By</th></tr></thead><tbody>${
    [...rws].sort((a,b)=>b.on-a.on).map(l=>`<tr><td class="m">${fmtS(l.on)}</td><td>${esc(l.t)}${withP?`<div class="sub"><a href="#/project/${l.p}">${esc(P(l.p).name)}</a></div>`:''}</td><td class="m">${fmtS(l.from)} → ${fmtS(l.to)}</td><td class="m plusd">+${l.to-l.from}</td><td>${esc(l.reason)}</td><td><span class="who">${dav(l.dept,'sm')}${esc(l.dept)}</span></td><td><span class="who">${av(l.by,'sm')}${esc(first(l.by))}</span></td></tr>`).join('')}</tbody></table></div>`;
 }
 function delays(){
   const tot=S.ledger.reduce((x,l)=>x+l.to-l.from,0),g=k=>{const o={};S.ledger.forEach(l=>o[l[k]]=(o[l[k]]||0)+l.to-l.from);return Object.entries(o).sort((a,b)=>b[1]-a[1])};
   const d=g('dept'),r=g('reason'),m=r[0][1],ours=d.find(x=>x[0]==='Our own team')?.[1]||0;
-  return`<div class="eyebrow">The delay ledger</div><h1>Delays</h1>
-  <p class="lede">No date can move without a reason, so every lost day is booked to a cause.</p>
+  return`<div class="eyebrow">Where the days went</div><h1>Delays</h1>
+  <p class="lede">Every time a date moves, someone says why. So we always know where the lost days went.</p>
   <div class="grid g-2"><div class="stack">${card('Days lost, by who caused them',`<div class="bigstat"><b>${tot}</b><span>days lost across ${S.ledger.length} date changes. <b>${tot-ours}</b> of them were caused outside R&amp;D.</span></div>
     <div class="stackbar" role="img" aria-label="Days lost by department">${d.map(([k,v])=>`<i style="${hue(k)};flex:${v}" title="${esc(k)}: ${v} days"></i>`).join('')}</div>
     <div class="keys">${d.map(([k,v])=>`<div><i style="${hue(k)}"></i>${esc(k)}<b>${v}</b></div>`).join('')}</div>`)}</div>
    <div class="stack">${card('By reason',`<div class="bars">${r.map(([k,v])=>`<div class="hb"><span>${esc(k)}</span><span class="tr"><i style="width:${v/m*100}%"></i></span><b>${v}</b></div>`).join('')}</div>`)}</div></div>
   <div class="grid">${card('Every date that moved',ledger(S.ledger),{count:S.ledger.length,hint:'Newest first'})}</div>`;
+}
+
+/* ---------- how it works: the path every project follows ---------- */
+const WHO={E:'Engineer',O:'Project owner',L:'Team lead',H:'R&D head'};
+const FLOW=[
+ {line:'Decide what to build',days:75,gate:'Idea check',next:'the R&D head says go and the project moves to First build',groups:[
+  ['Study what is already sold',[['Pick rival models to study','L','Sourcing',7],['Order the samples','L','Sourcing',2],['Samples arrive','L','Sourcing',5],['Test how well they cool','O','Test lab',1],['Test how loud they are','O','Test lab',1],['Take the samples apart and compare','O','',3],['Write the comparison report','O','',2],['Work out what the parts cost','L','Costing',3]]],
+  ['Agree what we will build',[['Set the development schedule','L','',1],['Agree the development budget','L','Costing',2],['Sketch how the product will look','E','',1],['Write down exactly what we will build','L','',1],['Check that write-up','H','',1],['Customer says yes to the write-up','L','Customer',7]]]]},
+ {line:'Build one and make it work',days:105,gate:'First build check',next:'the R&D head says go and the project moves to Testing',groups:[
+  ['Get the long-wait parts',[['Arrange compressors and other must-have parts','O','Sourcing',1],['Arrange the electronic parts','O','Sourcing',1],['Raise the purchase order','O','Sourcing',1],['Get the price approved','O','Sourcing',3],['Track the delivery','O','Sourcing',20]]],
+  ['Design it',[['3D design of piping and sheet metal','E','',4],['Check the design','O','',1],['Design any new parts','E','',4],['Check what could go wrong in the design','O','',1],['Order material for the new parts','E','Sourcing',4],['Get the price approved for new parts','L','Sourcing',3],['Material arrives','O','Sourcing',1]]],
+  ['Get the control software',[['Fill in the control settings sheet','E','',1],['Check the settings sheet','O','',1],['Ask Electronics for the software','E','Electronics',1],['Software arrives','O','Electronics',4]]],
+  ['Build the first units',[['Build unit 1','E','Test lab',1],['Build unit 2','E','Test lab',1],['Check that everything fits','O','',1]]],
+  ['Test it and fix it',[['Hand the unit to the test room','E','Stores',1],['Check it is installed correctly','O','',0],['Tune the first unit in the test room','E','',3],['Change the unit where needed','E','Test lab',1],['Final look at the unit','O','',0],['Ask for the final software','E','Electronics',3],['Final test room run, with someone watching','L','',3],['Pipe vibration test','E','',1],['Change the pipe design if it fails','E','Sourcing',4],['Refit, retest and confirm','E','',1],['Stress test','E','',2],['Final software after the vibration test','E','Electronics',2],['Fix anything that failed','L','',2],['Noise test','E','Test lab',1],['Send the unit for a software check','E','Electronics',0]]],
+  ['Write it down',[['First parts list','E','',2],['Must-have parts list','O','',1],['Build check sheet, written and checked','E','',3],['Comparison sheet, written and checked','E','',3],['Report that the software works','O','Electronics',7],['What-could-fail checklist, written and checked','E','',2],['Upload every document and get it approved','O','',2]]]]},
+ {line:'Prove it passes every test',days:66,gate:'Testing check',next:'Quality and the R&D head both say go and the project moves to Trial batch',groups:[
+  ['Tell the plant what is coming',[['Share the parts list with the plant','O','Plant',1],['Release the part drawings','E','',3],['Write the production guide','E','',2],['Check the production guide','O','',1]]],
+  ['Get parts for the test units',[['Arrange the new parts','E','Sourcing',7],['Chase the supplier','E','Sourcing',3],['Parts arrive and go to the plant','E','Sourcing',4]]],
+  ['Build the test units',[['Get a build date from the plant','O','Plant',5],['Send an R&D person to the build','E','Plant',1],['Build the test units','E','Plant',2],['Hand the units to Quality','E','Quality',1],['Check the build together with Quality','L','Quality',1],['Close the build findings','L','',1]]],
+  ['Test them',[['Sign off the test plan','L','',1],['Test room run, with someone watching','L','Test lab',3],['Close the test room findings','L','',3],['Manual lab tests, with someone watching','L','Test lab',2],['Close the manual test findings','L','',2],['Transport and drop test','O','Test lab',2]]],
+  ['Close every finding',[['Close findings from the production line','E','Plant',2],['Get the first new parts approved','L','Quality',2],['Meet to go through what was found','L','',1],['Close every test finding','L','',3],['Start the long-run test','E','Quality',1],['Check the software works','O','Electronics',5]]]]},
+ {line:'Build a small batch in the plant',days:34,gate:'Trial batch check',next:'the R&D head says go and the project moves to Launch',groups:[
+  ['Finish the documents',[['Quality approves the uploaded documents','L','Quality',1],['Prepare the label and print artwork','E','',3],['Customer approves the final artwork','O','Customer',3],['Release the final drawings','E','',2],['Final parts list, written and signed','L','',3],['Final production guide, written and checked','L','',3],['Parts list and drawing for repair shops','E','',3],['Write the trial batch decision sheet','L','',1]]],
+  ['Get ready to build',[['Chase the materials','E','Plant',0],['Chase the approvals for new parts','E','Quality',0],['Confirm the trial batch build date','E','Plant',0],['Sign the trial batch decision sheet','L','',1],['Share the final documents with the plant','L','Plant',0]]],
+  ['Build the trial batch',[['Send an R&D person to the trial batch build','E','Plant',1],['Look at and close what Quality found','L','Quality',3],['Look at and close what the customer found','L','Customer',2]]],
+  ['Prove it',[['Test room run of a trial batch unit','E','Test lab',2],['Check the test report','L','',1],['Send the test report to the customer','L','Customer',1]]]]},
+ {line:'Start mass production',days:4,gate:'Launch',next:'mass production starts and the project is finished',groups:[
+  ['Decide to launch',[['Prepare the launch decision sheet','E','',2],['Sign the launch decision sheet','L','',2]]]]}
+];
+let wfStage=0,wfOnly=false;
+function workflow(){
+  const f=FLOW[wfStage],all=f.groups.flatMap(g=>g[1]),ext=all.filter(x=>x[2]),here=S.projects.filter(p=>p.stage===wfStage&&p.state!=='stopped');
+  const teams={};ext.forEach(x=>teams[x[2]]=(teams[x[2]]||0)+1);
+  let k=0;
+  const steps=f.groups.map(([title,list])=>{const rs=list.map(x=>{k++;return wfOnly&&!x[2]?'':`<li class="wf-s"><span class="wf-n">${k}</span><div><div class="wf-t">${esc(x[0])}</div><div class="wf-w">${WHO[x[1]]}</div></div>${x[2]?`<span class="tag w">Needs ${esc(x[2])}</span>`:'<span class="wf-x"></span>'}<span class="wf-d">${x[3]?days(x[3]):''}</span></li>`}).join('');return rs?`<li class="grp">${esc(title)}</li>`+rs:''}).join('');
+  return`<div class="eyebrow">The path every product follows</div><h1>How a project runs</h1>
+  <p class="lede">Every product goes through the same <b>5 stages</b>, in the same order. Each stage is a list of steps. At the end of each stage there is a checkpoint. The project only moves on when the R&amp;D head says go.</p>
+  <div class="wf-stages" role="group" aria-label="Stages">${FLOW.map((x,i)=>{const c=S.projects.filter(p=>p.stage===i&&p.state!=='stopped').length;return`<button class="wf-st" data-a="wf" data-i="${i}" aria-pressed="${i===wfStage}"><i>${i+1}</i><b>${STAGES[i]}</b><span>${x.line}</span><small>About ${days(x.days)} · ${c?c+(c===1?' project':' projects')+' here now':'no project here now'}</small></button>`}).join('')}</div>
+  <div class="grid g-2"><div class="stack">
+   ${card(`Stage ${wfStage+1}: ${STAGES[wfStage]}`,`<ul class="rows">${steps||''}</ul>${steps?'':empty('No step in this stage needs another team.')}
+     <div class="wf-gate"><i aria-hidden="true"></i><div><b>Checkpoint: ${esc(f.gate)}</b><span>When every step is ticked, ${esc(f.next)}.</span></div></div>`,{count:all.length+' steps',hint:`<button class="btn sm" data-a="wfonly" aria-pressed="${wfOnly}">${wfOnly?'Show all steps':'Show only steps that need another team'}</button>`})}
+  </div><div class="stack">
+   ${card('This stage in short',`<div class="wf-facts"><div><b>${all.length}</b><span>steps</span></div><div><b>${ext.length}</b><span>need another team</span></div><div><b>${f.days}</b><span>days, about</span></div></div>`)}
+   ${card('Other teams this stage depends on',Object.keys(teams).length?Object.entries(teams).sort((a,b)=>b[1]-a[1]).map(([d,c])=>`<div class="wf-team">${dav(d)}<span>${esc(d)}</span><b>${c} ${c===1?'step':'steps'}</b></div>`).join(''):empty('None.','R&D can finish this stage on its own.'))}
+   ${card('Projects in this stage now',here.length?here.map(projMini).join(''):empty('No project is in this stage.'),{count:here.length})}
+  </div></div>
+  <div class="grid">${card('One list. Everyone sees their own part.',`<div class="wf-roles">
+     <div><h3>${av('aarav')}Engineer</h3><p>Opens the app and sees:</p><ul><li>the one task to start with</li><li>what is late and what is due today</li><li>what is stuck with another team</li></ul></div>
+     <div><h3>${av('kavita')}Team lead</h3><p>Opens the app and sees:</p><ul><li>date changes waiting for a yes or no</li><li>every task past its promised date</li><li>who has too much work this week</li></ul></div>
+     <div><h3>${av('rajan')}R&amp;D head</h3><p>Opens the app and sees:</p><ul><li>checkpoints waiting for a go or a no</li><li>projects that are running late</li><li>only the problems, not every task</li></ul></div></div>`)}
+   ${card('Who can do what',`<div class="tablewrap"><table class="who-t"><thead><tr><th>What</th><th>Engineer</th><th>Team lead</th><th>R&amp;D head</th></tr></thead><tbody><tr><td>Start a project</td><td><span class="no">No</span></td><td><span class="tag ok">Yes</span></td><td><span class="no">No</span></td></tr><tr><td>Skip a stage for a small change</td><td><span class="no">No</span></td><td>Asks</td><td><span class="tag ok">Yes</span><small>Only the R&amp;D head can allow it</small></td></tr><tr><td>Add a task and give it to a person</td><td><span class="no">No</span></td><td><span class="tag ok">Yes</span></td><td><span class="no">No</span></td></tr><tr><td>Give a task to someone else</td><td><span class="no">No</span></td><td><span class="tag ok">Yes</span></td><td><span class="tag ok">Yes</span></td></tr><tr><td>Tick a task as done</td><td><span class="tag ok">Yes</span><small>Own tasks only</small></td><td><span class="no">No</span></td><td><span class="no">No</span></td></tr><tr><td>Move the expected date, with a reason</td><td><span class="tag ok">Yes</span><small>Own tasks only</small></td><td><span class="no">No</span></td><td><span class="no">No</span></td></tr><tr><td>Change a promised date</td><td>Asks</td><td><span class="tag ok">Yes</span><small>Decides</small></td><td><span class="tag ok">Yes</span><small>Decides when the new date is after the checkpoint, or the project is late</small></td></tr><tr><td>Ask another team for something</td><td><span class="tag ok">Yes</span></td><td><span class="tag ok">Yes</span></td><td><span class="no">No</span></td></tr><tr><td>Type in the date the other team promised, or mark it delivered</td><td><span class="tag ok">Yes</span><small>Own requests only</small></td><td><span class="tag ok">Yes</span></td><td><span class="no">No</span></td></tr><tr><td>Ask for the checkpoint</td><td><span class="no">No</span></td><td><span class="tag ok">Yes</span><small>Only when every task is ticked</small></td><td><span class="no">No</span></td></tr><tr><td>Decide the checkpoint: go, fix, pause or do again</td><td><span class="no">No</span></td><td><span class="no">No</span></td><td><span class="tag ok">Yes</span><small>At Testing, Quality must agree too</small></td></tr><tr><td>Stop a project, or restart a paused one</td><td><span class="no">No</span></td><td><span class="no">No</span></td><td><span class="tag ok">Yes</span></td></tr></tbody></table></div><p class="rule" style="padding-top:14px">Other teams do not use this app. Whoever asked them types in their date. Every change is written down with the name of the person who made it. You can see that list on each project page.</p>`,{hint:'The app follows these rules'})}
+   ${card('Words we use',`<dl class="wf-words">
+     <div><dt>Stage</dt><dd>One big part of the job. There are five.</dd></div>
+     <div><dt>Step</dt><dd>One small piece of work inside a stage.</dd></div>
+     <div><dt>Checkpoint</dt><dd>The end of a stage. The R&amp;D head looks and says go or not yet.</dd></div>
+     <div><dt>Promised date</dt><dd>The day you said it would be done.</dd></div>
+     <div><dt>Late</dt><dd>Past the promised date and still not done.</dd></div>
+     <div><dt>Waiting</dt><dd>You cannot go on until another team gives you something.</dd></div></dl>`)}
+   ${card('The five rules',`<ol class="wf-rules">
+     <li><b>Tick a step when it is done.</b><span>That is the only update anyone has to give.</span></li>
+     <li><b>A date can only move with a reason.</b><span>We note which team caused each lost day.</span></li>
+     <li><b>Stuck on another team? Send a request.</b><span>Write down the date they promise. No date shows in red.</span></li>
+     <li><b>Changing a promised date needs a yes.</b><span>The team lead decides. If the new date is after the checkpoint, the R&amp;D head decides.</span></li>
+     <li><b>A stage ends only at its checkpoint.</b><span>The R&amp;D head chooses: go, go but fix some things, pause, do it again, or stop.</span></li></ol>`)}</div>`;
 }
 
 /* ---------- dialogs ---------- */
@@ -734,13 +896,13 @@ function dlgMove(t){
     dlg.querySelector('#deptbox').hidden=!(r&&REASONS[r]==='');
     const w=dlg.querySelector('#warn');w.hidden=!past;
     if(past)w.textContent=`This is after the ${p.ms} on ${fmt(p.at)}. The project will show as late and ${first('rajan')} will be told.`;
-    dlg.querySelector('#askwho').textContent=`${first(past||status(p).k==='bad'?'rajan':'kavita')} has to agree${past?', because it is after the gate':''}. Until then the promised date stays ${fmt(t.comm)}.`};
+    dlg.querySelector('#askwho').textContent=`${first(past||status(p).k==='bad'?'rajan':'kavita')} has to agree${past?', because it is after the checkpoint':''}. Until then the promised date stays ${fmt(t.comm)}.`};
   dlg.querySelector('form').addEventListener('input',upd);upd();
 }
 function dlgBlock(t){
   openDlg(`<h2 id="dlg-h">Who are you waiting on?</h2><p class="about">${esc(t.t)}</p>
    <fieldset><legend>Team</legend>${chips('dept',DEPTS.slice(0,8))}</fieldset>
-   <fieldset><label class="lab" for="what">What do you need from them?</label><input type="text" id="what" name="what" maxlength="90" placeholder="For example: compressor samples for prototype 2"></fieldset>
+   <fieldset><label class="lab" for="what">What do you need from them?</label><input type="text" id="what" name="what" maxlength="90" placeholder="For example: compressor samples for unit 2"></fieldset>
    <fieldset><legend>Did they promise a date?</legend><div class="inline"><input type="date" name="date" min="${iso(0)}" aria-label="Date they promised">${quick}</div><p class="about tip">Leave it empty if they have not given one. It shows in red until they do.</p></fieldset>
    <div class="dlg-acts"><button type="button" class="btn" data-close>Cancel</button><button class="btn brand">Send request</button></div>`,
   fd=>{
@@ -763,13 +925,65 @@ function dlgReqDate(r){
 function dlgStop(g){const p=P(g.p);
   openDlg(`<h2 id="dlg-h">Stop ${esc(p.name)}?</h2><p class="about">The project will be closed and its open tasks come off everyone's list. Only the R&amp;D head can do this.</p>
    <div class="dlg-acts gap"><button type="button" class="btn" data-close>Keep the project</button><button class="btn danger">Stop project</button></div>`,
-  ()=>{act(()=>{p.state='stopped';p.why='Stopped by the R&D head at the '+STAGES[p.stage].toLowerCase()+' gate.';S.tasks=S.tasks.filter(t=>t.p!==p.id||t.done);S.requests.forEach(r=>{if(r.p===p.id)r.open=false});S.gates=S.gates.filter(x=>x.id!==g.id)},`${p.name} is stopped.`)});
+  ()=>{act(()=>{p.state='stopped';p.why='Stopped by the R&D head at the '+STAGES[p.stage].toLowerCase()+' checkpoint.';S.tasks=S.tasks.filter(t=>t.p!==p.id||t.done);S.requests.forEach(r=>{if(r.p===p.id)r.open=false});S.gates=S.gates.filter(x=>x.id!==g.id)},`${p.name} is stopped.`,p.id)});
+}
+
+const teamChips=(nm,skip)=>`<div class="chips">${S.team.filter(id=>id!==skip).map(id=>`<label><input type="radio" name="${nm}" value="${id}"><span>${esc(name(id))}</span></label>`).join('')}</div>`;
+function dlgNewProject(){
+  openDlg(`<h2 id="dlg-h">Start a project</h2><p class="about">Only the team lead can start a project. It begins at the Idea stage.</p>
+   <fieldset><label class="lab" for="pname">What is the product called?</label><input type="text" id="pname" name="name" maxlength="40" placeholder="For example: Breeze 1 TR split"></fieldset>
+   <fieldset><legend>Who is it for?</legend>${chips('cust',['Own range','Retail brand','Export customer'])}</fieldset>
+   <label class="check"><input type="checkbox" name="skip"><span><b>It is a small change, so skip First build</b><small>${first('rajan')} has to say yes. Until then the project follows every stage.</small></span></label>
+   <div class="dlg-acts"><button type="button" class="btn" data-close>Cancel</button><button class="btn brand">Start project</button></div>`,
+  fd=>{const nm=(fd.get('name')||'').trim(),cust=fd.get('cust');
+    if(!nm)return'Give the product a name.';if(!cust)return'Pick who it is for.';
+    const id='p'+S.seq++;
+    act(()=>{S.projects.push({id,upd:0,name:nm,cust,stage:0,ms:'Idea check',at:30,done:0,state:'active'});if(fd.get('skip'))S.skips.push({id:'k'+S.seq++,p:id,by:me(),on:0})},'Started the project.'+(fd.get('skip')?` Asked ${first('rajan')} to skip First build.`:''),id);
+    location.hash='#/project/'+id});
+}
+function dlgNewTask(p){
+  openDlg(`<h2 id="dlg-h">Add a task</h2><p class="about">${esc(p.name)} · ${STAGES[p.stage]} stage</p>
+   <fieldset><label class="lab" for="twhat">What has to be done?</label><input type="text" id="twhat" name="what" maxlength="70" placeholder="For example: Order the fan motor samples"></fieldset>
+   <fieldset><legend>Who will do it?</legend>${teamChips('who')}</fieldset>
+   <fieldset><legend>Done by when?</legend><div class="inline"><input type="date" name="date" min="${iso(0)}" aria-label="Promised date">${quick}</div></fieldset>
+   <fieldset><legend>How big is it?</legend>${chips('size',['Small','Medium','Large'])}</fieldset>
+   <div class="dlg-acts"><button type="button" class="btn" data-close>Cancel</button><button class="btn brand">Add task</button></div>`,
+  fd=>{const what=(fd.get('what')||'').trim(),who=fd.get('who'),v=fd.get('date'),size=fd.get('size');
+    if(!what)return'Say what has to be done.';if(!who)return'Pick who will do it.';if(!v)return'Pick the date.';if(!size)return'Pick how big it is.';
+    const d=fromIso(v);if(d<0)return'The date cannot be in the past.';
+    act(()=>{S.tasks.push({id:'t'+S.seq++,p:p.id,o:who,t:what,comm:d,fc:d,size:size[0],by:me()})},`Added a task for ${first(who)}: ${what}.`,p.id)});
+  wireQuick();
+}
+function dlgReassign(t){
+  openDlg(`<h2 id="dlg-h">Give it to someone else</h2><p class="about">${esc(t.t)}. ${esc(name(t.o))} has it now.</p>
+   <fieldset><legend>Who should do it?</legend>${teamChips('who',t.o)}</fieldset>
+   <div class="dlg-acts"><button type="button" class="btn" data-close>Cancel</button><button class="btn brand">Give task</button></div>`,
+  fd=>{const who=fd.get('who');if(!who)return'Pick a person.';
+    const from=t.o;act(()=>{t.o=who},`Moved "${t.t}" from ${first(from)} to ${first(who)}.`,t.p)});
+}
+function dlgAskGate(p){
+  const q=p.stage===2;
+  openDlg(`<h2 id="dlg-h">Ask for the ${esc(p.ms)}?</h2><p class="about">Every task in the ${STAGES[p.stage].toLowerCase()} stage is ticked. ${first('rajan')} will look and decide.</p>
+   <fieldset><label class="lab" for="gnote">In one line, what is done?</label><input type="text" id="gnote" name="note" maxlength="110" placeholder="For example: All tests passed and the report is uploaded"></fieldset>
+   ${q?`<label class="check"><input type="checkbox" name="dqa"><span><b>Quality has checked and agrees</b><small>At the Testing stage, Quality has to agree as well as the R&amp;D head.</small></span></label>`:''}
+   <div class="dlg-acts"><button type="button" class="btn" data-close>Cancel</button><button class="btn brand">Ask for the checkpoint</button></div>`,
+  fd=>{const note=(fd.get('note')||'').trim();if(!note)return'Say in one line what is done.';
+    if(q&&!fd.get('dqa'))return'Quality has to agree first. Tick the box when they have.';
+    act(()=>{S.gates.push({id:'g'+S.seq++,p:p.id,by:me(),on:0,note:note.replace(/\.?$/,'.')+(q?' Quality has agreed.':'')})},`Asked for the ${p.ms}.`,p.id)});
 }
 
 /* ---------- clicks ---------- */
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');if(!b)return;
   const id=b.dataset.id,a=b.dataset.a,t=S.tasks.find(x=>x.id===id);
+  if(a==='newproj'){if(isLead())dlgNewProject();return}
+  if(a==='newtask'){if(isLead())dlgNewTask(P(id));return}
+  if(a==='reassign'){if(isLead()||isHead())dlgReassign(t);return}
+  if(a==='askgate'){const p=P(id);if(isLead()&&!b.disabled)dlgAskGate(p);return}
+  if(a==='resume'){const p=P(id);if(isHead())act(()=>{p.state='active';p.why=''},'Started the project again.',id);return}
+  if(a==='skip'){const k=S.skips.find(x=>x.id===id),p=P(k.p),yes=b.dataset.d==='yes';if(isHead())act(()=>{if(yes)p.skip=true;S.skips=S.skips.filter(x=>x.id!==id)},yes?'Allowed the project to skip First build.':'Refused skipping. The project follows every stage.',p.id);return}
+  if(a==='wf'){wfStage=+b.dataset.i;render(true);return}
+  if(a==='wfonly'){wfOnly=!wfOnly;render(true);return}
   if(a==='jump'){document.getElementById(b.dataset.to)?.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'});return}
   if(a==='toggle'){openRows.has(id)?openRows.delete(id):openRows.add(id);render(true)}
   else if(a==='done'){const el=b.closest('.t,.hero'),fin=()=>act(()=>{t.done=true},`Done: ${t.t}.`,t.p);if(calm||!el)fin();else{el.classList.add('going');setTimeout(fin,200)}}
@@ -784,20 +998,21 @@ document.addEventListener('click',e=>{
   else if(a==='role'){S.role=b.dataset.role;if(location.hash&&location.hash!=='#/')location.hash='#/';else render();scrollTo(0,0)}
   else if(a==='gate'){const g=S.gates.find(x=>x.id===id),p=P(g.p),d=b.dataset.d,close=()=>{S.gates=S.gates.filter(x=>x.id!==id)};
     if(d==='stop')return dlgStop(g);
-    if(d==='go'||d==='cond')act(()=>{p.stage++;p.ms=STAGES[p.stage]+' sign-off';p.at=45;p.done=0;close()},`${p.name} moves to ${STAGES[p.stage+1]}`+(d==='cond'?', with conditions.':'.'),p.id);
-    else if(d==='hold')act(()=>{p.state='hold';p.why='Put on hold by the R&D head at the '+STAGES[p.stage].toLowerCase()+' gate.';close()},`${p.name} is on hold.`,p.id);
-    else act(()=>{p.at=21;p.done=0;close()},`${p.name} will redo the ${STAGES[p.stage].toLowerCase()} stage.`,p.id)}
+    if(d==='go'||d==='cond')act(()=>{S.tasks=S.tasks.filter(x=>x.p!==p.id||!x.done);p.stage=nextStage(p);p.skip=false;p.ms=STAGES[p.stage]+' check';p.at=45;p.done=0;close()},`${p.name} moves to ${STAGES[nextStage(p)]}`+(d==='cond'?', with some things to fix.':'.'),p.id);
+    else if(d==='hold')act(()=>{p.state='hold';p.why='Put on hold by the R&D head at the '+STAGES[p.stage].toLowerCase()+' checkpoint.';close()},`${p.name} is on hold.`,p.id);
+    else act(()=>{S.tasks=S.tasks.filter(x=>x.p!==p.id||!x.done);p.at=21;p.done=0;close()},`${p.name} will redo the ${STAGES[p.stage].toLowerCase()} stage.`,p.id)}
 });
 
 /* ---------- render ---------- */
 function render(quiet){
   const [view,arg]=location.hash.replace(/^#\/?/,'').split('/'),role=ROLES[S.role],blk=S.requests.filter(r=>r.open).length;
-  const items=[['',role.home,role.icon],['projects','Projects','flag'],['blockers','Waiting on others','wait',blk],['delays','Delays','hist']];
+  const items=[['',role.home,role.icon],['projects','Projects','flag'],['blockers','Waiting on others','wait',blk],['delays','Delays','hist'],['workflow','How it works','flag']];
   document.getElementById('nav').innerHTML=items.map(([k,label,i,c])=>`<a href="#/${k}" ${(view||'')===k||(k==='projects'&&view==='project')?'aria-current="page"':''}>${ic(i)}${label}${c?`<span class="c">${c}</span>`:''}</a>`).join('');
   document.getElementById('roles').innerHTML=Object.entries(ROLES).map(([k,r])=>`<button type="button" data-a="role" data-role="${k}" aria-pressed="${k===S.role}">${av(r.id)}<span><b>${esc(name(r.id))}</b><small>${r.label}</small></span><span class="tick">${ic('check')}</span></button>`).join('');
+  const cur=document.querySelector('#nav [aria-current]'),nv=document.getElementById('nav');if(cur&&nv.scrollWidth>nv.clientWidth)nv.scrollLeft=cur.offsetLeft-nv.offsetLeft-12;
   const app=document.getElementById('app');
   app.classList.toggle('fresh',!quiet);
-  app.innerHTML=view==='projects'?projects():view==='project'?project(arg):view==='blockers'?blockers():view==='delays'?delays():S.role==='eng'?homeEng():S.role==='lead'?homeLead():homeHead();
+  app.innerHTML=view==='projects'?projects():view==='project'?project(arg):view==='blockers'?blockers():view==='delays'?delays():view==='workflow'?workflow():S.role==='eng'?homeEng():S.role==='lead'?homeLead():homeHead();
   document.title=(app.querySelector('h1')?.textContent||'')+' · Stageline';save();
 }
 addEventListener('hashchange',()=>{render();scrollTo(0,0)});
