@@ -373,9 +373,9 @@ main.fresh>*:nth-child(3){animation-delay:.04s}main.fresh>*:nth-child(n+4){anima
 .btn[disabled]{opacity:.45;cursor:not-allowed}
 .more>.ta{flex-basis:100%;flex-wrap:wrap;gap:8px}
 .moves{display:flex;flex-wrap:wrap;gap:8px;padding:0 var(--px) 14px}
-.lg{display:grid;grid-template-columns:32px minmax(0,1fr);gap:0 14px;align-items:start;padding:12px var(--px);border-top:1px solid var(--line)}
-.lg b{display:block;font-weight:400;font-size:14.5px;line-height:1.45}
-.lg span{font-size:13px;color:var(--mut)}
+.lgrow{display:grid;grid-template-columns:32px minmax(0,1fr);gap:0 14px;align-items:start;padding:12px var(--px);border-top:1px solid var(--line)}
+.lgrow b{display:block;font-weight:400;font-size:14.5px;line-height:1.45}
+.lgrow span{font-size:13px;color:var(--mut)}
 .who-t td:not(:first-child),.who-t th:not(:first-child){width:17%}
 .who-t td:first-child{font-weight:500}
 .who-t .no{color:var(--faint)}
@@ -400,7 +400,7 @@ h1,h2,h3,p,.tt,.what,.nm,.chip,.stat span,.count span,.six span,.sub,.tm,td{over
   .rq{grid-template-columns:32px minmax(0,1fr)}
   .rq>.tag{grid-column:2;justify-self:start;margin-top:8px}
 }
-@media (max-width:1280px){.as-h{display:none}.as .ib.demo span{display:none}.as .ib.demo{padding:0 10px}}
+
 @media (max-width:1100px){.g-2{grid-template-columns:minmax(0,1fr)}.six{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:900px){
   .hbar{border-radius:28px;flex-wrap:wrap;padding:12px 12px 12px 16px}
@@ -506,16 +506,84 @@ select{font:inherit;font-size:14.5px;height:40px;padding:0 10px;border:1.5px sol
 .cap p{font-size:17px;line-height:1.35;font-weight:500;margin-top:2px}
 .cap button{margin-left:auto;flex:none;height:36px;padding:0 16px;border:0;border-radius:99px;background:rgba(255,255,255,.16);color:#fff;font-weight:600}
 @media (max-width:900px){.wel{grid-template-columns:minmax(0,1fr)}.as .ib.demo span{display:none}.as .ib.demo{padding:0 10px}}
-@media print{.topbar,.foot,.toast,.btn,.tabs,.back,.h-acts{display:none!important}body{background:#fff}main{padding:0}.card{break-inside:avoid;border:1px solid var(--line)}}
+/* ---------- v10: left menu, popovers, search ---------- */
+.shell{display:grid;grid-template-columns:240px minmax(0,1fr);grid-template-areas:"top top" "side main" "side foot";max-width:1480px;margin:0 auto}
+.topbar{grid-area:top}
+.hbar{max-width:none;gap:16px}
+.side{grid-area:side;position:sticky;top:88px;align-self:start;max-height:calc(100dvh - 88px);overflow-y:auto;scrollbar-width:none;padding:28px 0 24px 24px;display:flex;flex-direction:column;gap:16px}
+main{grid-area:main;max-width:none;margin:0;padding:28px 24px 48px 20px}
+.foot{grid-area:foot;max-width:none;margin:0;padding:0 24px 96px 20px}
+.side .nav{flex-direction:column;gap:2px;overflow:visible;background:#fff;border-radius:var(--r);padding:8px}
+.side .nav a{height:44px;padding:0 12px;border-radius:14px;gap:12px;font-size:14.5px}
+.side .nav a svg{display:block;width:18px;height:18px;color:var(--mut)}
+.side .nav a[aria-current=page] svg{color:var(--ink)}
+.side .nav a .c{margin-left:auto}
+.tour{background:#fff;border-radius:var(--r);padding:18px 14px 14px}
+.tour>b{display:block;font-weight:600;font-size:14.5px;padding:0 6px}
+.tour>p{font-size:13px;color:var(--mut);margin-top:2px;padding:0 6px;line-height:1.4}
+.tour ol{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:2px}
+.tour li button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;width:100%;padding:6px;border-radius:12px;font-size:14px;font-weight:500;line-height:1.2}
+.tour li button small{display:block;font-size:12px;color:var(--mut);font-weight:400;margin-top:1px}
+.tour li button svg{margin-left:auto;width:15px;height:15px;color:var(--pri);stroke-width:3}
+.tour li.now button{background:var(--sky)}
+.tour li button:focus-visible{outline:3px solid var(--sky-d);outline-offset:1px}
+.tour .btn{width:100%;margin-top:10px;height:38px}
+@media (hover:hover){.tour li button:hover{background:var(--wash)}.tour li.now button:hover{background:var(--sky)}.side .nav a:hover svg{color:var(--ink)}}
+.sbox{flex:1;max-width:480px;margin-left:8px}
+.sfield{display:flex;align-items:center;gap:10px;height:40px;padding:0 10px 0 14px;background:var(--wash);border-radius:99px;color:var(--mut);cursor:text}
+.sfield:focus-within{outline:3px solid var(--sky-d);outline-offset:1px}
+.sfield input{all:unset;flex:1;min-width:0;font-size:14.5px;color:var(--ink)}
+.sfield input::placeholder{color:var(--mut)}
+.sfield kbd{font:600 12px/1 var(--font);color:var(--mut);background:#fff;border-radius:6px;padding:4px 7px}
+.pw{position:relative}
+.pop{position:absolute;top:calc(100% + 10px);right:0;width:340px;max-width:calc(100vw - 24px);background:#fff;border-radius:20px;box-shadow:0 24px 60px -14px rgba(15,20,25,.42),0 0 0 1px rgba(29,39,51,.05);padding:8px;z-index:30;max-height:min(72vh,600px);overflow-y:auto;text-align:left;animation:pop .16s var(--ease)}
+.pop[hidden]{display:none}
+.pop.l{left:0;right:auto;width:100%;min-width:320px}
+.pop .ph{font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);padding:10px 10px 6px}
+.pop .pe{font-size:14px;color:var(--mut);padding:10px 10px 12px;line-height:1.45}
+.pop .pi{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:8px 10px;border-radius:12px;font-size:14.5px;font-weight:500;line-height:1.3;color:var(--ink);text-decoration:none}
+.pop .pi b{display:block;font-weight:600;font-size:14.5px;line-height:1.25}
+.pop .pi small{display:block;font-size:12.5px;font-weight:400;color:var(--mut);margin-top:1px}
+.pop .pi>svg{margin-left:auto;color:var(--pri);stroke-width:3;width:16px;height:16px}
+.pop .pi[aria-current=true]{background:var(--sky)}
+.pop .pi:focus-visible{outline:3px solid var(--sky-d);outline-offset:-3px}
+.pop .pi .dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--sky-d)}
+.pop .pi .dot.r{background:var(--coral)}.pop .pi .dot.a{background:var(--sun)}.pop .pi .dot.w{background:var(--lilac)}
+.pop .kd{flex:none;width:30px;height:30px;border-radius:10px;background:var(--wash);display:grid;place-items:center;color:var(--ink2)}
+.pop .kd svg{width:16px;height:16px}
+.pop .pi.sel{background:var(--wash)}
+.pop .who-now{margin:4px 4px 6px;padding:12px 14px;background:var(--wash);border-radius:14px;font-size:13px;color:var(--ink2);line-height:1.4}
+.pop .who-now b{display:block;color:var(--ink);font-size:14px}
+@media (hover:hover){.pop .pi:hover{background:var(--wash)}.pop .pi[aria-current=true]:hover{background:var(--sky)}}
+.as .who{height:44px;padding:0 12px 0 4px;background:var(--wash)!important}
+.as .who[aria-expanded=true]{background:var(--sky)!important}
+.wf-tabs+.grid,.wf-tabs+.wf-stages{margin-top:20px}
+.dec .ta{margin-top:14px}
+@media (max-width:1100px){.shell{grid-template-columns:208px minmax(0,1fr)}.side{padding-left:16px}main{padding-left:16px}.foot{padding-left:16px}}
+@media (max-width:900px){
+  .shell{grid-template-columns:minmax(0,1fr);grid-template-areas:"top" "side" "main" "foot"}
+  .side{position:static;max-height:none;overflow:visible;padding:12px 16px 0}
+  .side .nav{flex-direction:row;overflow-x:auto;padding:6px;border-radius:99px}
+  .side .nav a{height:38px;border-radius:99px;flex:none}
+  .side .nav a svg{display:none}
+  .tour{display:none}
+  main{padding:24px 16px 48px}.foot{padding:0 16px 96px}
+  .sbox{order:3;flex-basis:100%;max-width:none;margin:0}
+  .pop.l{min-width:0}
+}
+@media (max-width:640px){.as .who span{display:none}.as .who{padding:0 4px}
+  .as .pop{position:fixed;top:84px;left:12px;right:12px;width:auto;max-width:none}}
+@media print{.side,.topbar,.foot,.toast,.btn,.tabs,.back,.h-acts{display:none!important}body{background:#fff}main{padding:0}.card{break-inside:avoid;border:1px solid var(--line)}}
 </style>
 </head>
 <body>
 <div class="shell">
   <header class="topbar"><div class="hbar">
     <div class="logo"><svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="11" fill="#1a73c4"/><path d="M8 17h18" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><circle cx="17" cy="17" r="5.5" fill="#a6dcff" stroke="#1a73c4" stroke-width="2.5"/></svg>Stageline</div>
-    <nav class="nav" id="nav" aria-label="Main"></nav>
-    <div class="as"><div class="tools" id="tools"></div><span class="as-h">You are</span><div id="roles"></div></div>
+    <div class="pw sbox" id="sbox"><label class="sfield"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="q" type="search" placeholder="Search projects, tasks, problems, people" autocomplete="off" aria-label="Search"><kbd>/</kbd></label><div class="pop l" id="sres" hidden></div></div>
+    <div class="as"><div class="tools" id="tools"></div><div class="pw" id="roles"></div></div>
   </div></header>
+  <aside class="side" id="side"><nav class="nav" id="nav" aria-label="Main"></nav><div id="tour"></div></aside>
   <main id="app"></main>
   <p class="foot">Demo with made-up data. Your changes are saved in this browser.<button type="button" class="reset" id="reset">Start again</button></p>
 </div>
@@ -566,7 +634,7 @@ const IC={sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1
 const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
 
 let S={
- user:'aarav',role:'eng',seen:false,
+ user:'rajan',role:'head',visited:['rajan'],
  people:{aarav:['Aarav Mehta',215,'eng'],neha:['Neha Joshi',335,'eng'],imran:['Imran Khan',160,'eng'],divya:['Divya Nair',28,'eng'],sahil:['Sahil Verma',275,'eng'],kavita:['Kavita Rao',190,'lead'],rajan:['Rajan Iyer',12,'head'],meera:['Meera Pillai',300,'qa'],arjun:['Arjun Shah',45,'view']},
  team:['aarav','neha','imran','divya','sahil'],
  projects:[
@@ -657,8 +725,8 @@ let S={
 };
 
 /* ---------- changes are kept in this browser (localStorage), nothing leaves the machine ---------- */
-const KEY='stageline-demo-v4',SEED=JSON.stringify(S);
-try{const sv=JSON.parse(localStorage.getItem(KEY)||'null');if(sv&&sv.projects&&sv.tasks&&sv.issues&&sv.user)S=sv}catch(e){}
+const KEY='stageline-demo-v5',SEED=JSON.stringify(S);
+try{const sv=JSON.parse(localStorage.getItem(KEY)||'null');if(sv&&sv.projects&&sv.tasks&&sv.issues&&sv.visited)S=sv}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 document.getElementById('reset').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}location.hash='#/';location.reload()};
 
@@ -669,7 +737,8 @@ const name=id=>S.people[id][0], first=id=>name(id).split(' ')[0];
 const av=(id,c='')=>`<span class="av ${c}" style="--h:${S.people[id][1]}" aria-hidden="true">${name(id).split(' ').map(w=>w[0]).join('')}</span>`;
 const dav=(d,c='')=>`<span class="av sq ${c}" style="--h:${DEPT[d]}" aria-hidden="true">${esc(d.slice(0,2))}</span>`;
 const me=()=>S.user;
-const setUser=id=>{S.user=id;S.role=S.people[id][2];S.seen=true};
+const setUser=id=>{S.user=id;S.role=S.people[id][2];S.visited=[...new Set([...(S.visited||[]),id])]};
+const TOUR=['rajan','kavita','aarav','meera','arjun'];
 const blocked=t=>t.req&&R(t.req)&&R(t.req).open;
 const openTasks=()=>S.tasks.filter(t=>!t.done);
 const eff=t=>Math.max(t.fc,0);
@@ -813,7 +882,7 @@ const projMini=p=>`<a class="pr mini" href="#/project/${p.id}"><div><div class="
 function homeHead(){
   const appr=S.approvals.filter(a=>a.goes==='head'),open=openTasks(),red=S.projects.filter(p=>status(p).k==='bad'),needs=appr.length+S.gates.length+S.skips.length+S.starts.length;
   const gates=S.gates.map(g=>{const p=P(g.p);return`<div class="dec"><span class="kind">Checkpoint</span><h3>Is ${esc(p.name)} ready to leave ${STAGES[p.stage]}?</h3>
-    <p>${esc(g.note)} ${esc(first(g.by))} asked ${ago(g.on)}.</p>${track(p)}
+    <p>${esc(g.note)} ${esc(first(g.by))} asked ${ago(g.on)}.</p>
     ${g.qa===null?`<p class="rule" style="margin-top:14px">Quality has to agree first. Waiting for ${first('meera')}.</p>`:g.qa?`<p class="rule" style="margin-top:14px">${esc(name(g.qa))} from Quality has agreed.</p>`:''}
     <div class="ta"><button class="btn brand" data-a="gate" data-d="go" data-id="${g.id}" ${g.qa===null?'disabled':''}>${ic('arrow')}Go to ${STAGES[nextStage(p)]}</button>
       <button class="btn" data-a="gate" data-d="cond" data-id="${g.id}" ${g.qa===null?'disabled':''}>Go, but fix some things</button><button class="btn" data-a="gate" data-d="hold" data-id="${g.id}">Pause</button>
@@ -906,10 +975,10 @@ function project(id){
      ${card('Problems on this project',iss.length?iss.map(issueRow).join(''):empty('No open problems.'),{count:iss.length,hint:'<a href="#/problems">See all</a>'})}
     </div><div class="stack">
      ${card('Files',(fs.length?fs.map(f=>`<div class="pt">${ic('file')}<span>${esc(f.n)}<small>${esc(first(f.by))} · ${ago(f.on)}</small></span></div>`).join(''):empty('No files yet.'))+(canEdit()?`<div class="card-b" style="padding-top:14px;padding-bottom:10px"><label class="btn sm">Add a file<input type="file" data-file="${id}" hidden></label></div><p class="rule">In this demo only the file name is kept. The file stays on your computer.</p>`:''),{count:fs.length})}
-     ${card('Meeting notes',(ns.map(x=>`<div class="lg">${av(x.by)}<div><b>${esc(x.t)}: ${esc(x.d)}</b><span>${esc(name(x.by))} · ${ago(x.on)}</span></div></div>`).join('')||empty('No notes yet.'))+(canEdit()?`<div class="card-b" style="padding-top:14px"><button class="btn sm" data-a="note" data-id="${id}">Add a note</button></div>`:''),{count:ns.length})}
+     ${card('Meeting notes',(ns.map(x=>`<div class="lgrow">${av(x.by)}<div><b>${esc(x.t)}: ${esc(x.d)}</b><span>${esc(name(x.by))} · ${ago(x.on)}</span></div></div>`).join('')||empty('No notes yet.'))+(canEdit()?`<div class="card-b" style="padding-top:14px"><button class="btn sm" data-a="note" data-id="${id}">Add a note</button></div>`:''),{count:ns.length})}
     </div></div>`
    :pTab==='past'?`<div class="grid g-2"><div class="stack">${card('Every date that moved',led.length?ledger(led,false):empty('No date has moved on this project.'),{hint:led.length?days(lost)+' lost':''})}</div>
-     <div class="stack">${card('What happened, and who did it',lg.length?lg.map(l=>`<div class="lg">${av(l.who)}<div><b>${esc(l.t)}</b><span>${esc(name(l.who))} · ${ago(l.on)}</span></div></div>`).join(''):empty('Nothing yet.'),{count:lg.length})}</div></div>`
+     <div class="stack">${card('What happened, and who did it',lg.length?lg.map(l=>`<div class="lgrow">${av(l.who)}<div><b>${esc(l.t)}</b><span>${esc(name(l.who))} · ${ago(l.on)}</span></div></div>`).join(''):empty('Nothing yet.'),{count:lg.length})}</div></div>`
    :`<div class="grid g-2"><div class="stack">${p.state==='stopped'?'':stepsCard(p)}
      ${card('Tasks people are doing now',board?boardOf(ts):open.length?rows(open.map(t=>taskRow(t,{owner:1}))):empty('No open tasks.',isLead()?'Give a step to someone and it shows up here.':''),{count:open.length,hint:ts.length?`<button class="btn sm" data-a="board">${board?'Show as a list':'Show as a board'}</button>`:''})}
     </div><div class="stack">
@@ -986,38 +1055,43 @@ const FLOW=[
   ['Decide to launch',[['Prepare the launch decision sheet','E','',2],['Sign the launch decision sheet','L','',2]]]]}
 ];
 let wfStage=0,wfOnly=false;
+let wfTab='path';
+const WFT=[['path','The 5 stages'],['roles','Who sees what'],['who','Who can do what'],['rules','Rules and words'],['video','Watch it']];
+const tabsOf=(list,cur,a)=>`<div class="tabs wf-tabs" role="group" aria-label="Show">${list.map(([k,w])=>`<button data-a="${a}" data-k="${k}" aria-pressed="${k===cur}">${w}</button>`).join('')}</div>`;
 function workflow(){
   const f=FLOW[wfStage],all=f.groups.flatMap(g=>g[1]),ext=all.filter(x=>x[2]),here=S.projects.filter(p=>p.stage===wfStage&&p.state!=='stopped');
   const teams={};ext.forEach(x=>teams[x[2]]=(teams[x[2]]||0)+1);
   let k=0;
-  const steps=f.groups.map(([title,list])=>{const rs=list.map(x=>{k++;return wfOnly&&!x[2]?'':`<li class="wf-s"><span class="wf-n">${k}</span><div><div class="wf-t">${esc(x[0])}</div><div class="wf-w">${WHO[x[1]]}</div></div>${x[2]?`<span class="tag w">Needs ${esc(x[2])}</span>`:'<span class="wf-x"></span>'}<span class="wf-d">${x[3]?days(x[3]):''}</span></li>`}).join('');return rs?`<li class="grp">${esc(title)}</li>`+rs:''}).join('');
-  return`<div class="eyebrow">The path every product follows</div><h1>How a project runs</h1>
-  <p class="lede">Every product goes through the same <b>5 stages</b>, in the same order. Each stage is a list of steps. At the end of each stage there is a checkpoint. The project only moves on when the R&amp;D head says go.</p>
-  <div class="wf-stages" role="group" aria-label="Stages">${FLOW.map((x,i)=>{const c=S.projects.filter(p=>p.stage===i&&p.state!=='stopped').length;return`<button class="wf-st" data-a="wf" data-i="${i}" aria-pressed="${i===wfStage}"><i>${i+1}</i><b>${STAGES[i]}</b><span>${x.line}</span><small>About ${days(x.days)} · ${c?c+(c===1?' project':' projects')+' here now':'no project here now'}</small></button>`}).join('')}</div>
-  <div class="grid g-2"><div class="stack">
-   ${card(`Stage ${wfStage+1}: ${STAGES[wfStage]}`,`<ul class="rows">${steps||''}</ul>${steps?'':empty('No step in this stage needs another team.')}
-     <div class="wf-gate"><i aria-hidden="true"></i><div><b>Checkpoint: ${esc(f.gate)}</b><span>When every step is ticked, ${esc(f.next)}.</span></div></div>`,{count:all.length+' steps',hint:`<button class="btn sm" data-a="wfonly" aria-pressed="${wfOnly}">${wfOnly?'Show all steps':'Show only steps that need another team'}</button>`})}
-  </div><div class="stack">
-   ${card('This stage in short',`<div class="wf-facts"><div><b>${all.length}</b><span>steps</span></div><div><b>${ext.length}</b><span>need another team</span></div><div><b>${f.days}</b><span>days, about</span></div></div>`)}
-   ${card('Other teams this stage depends on',Object.keys(teams).length?Object.entries(teams).sort((a,b)=>b[1]-a[1]).map(([d,c])=>`<div class="wf-team">${dav(d)}<span>${esc(d)}</span><b>${c} ${c===1?'step':'steps'}</b></div>`).join(''):empty('None.','R&D can finish this stage on its own.'))}
-   ${card('Projects in this stage now',here.length?here.map(projMini).join(''):empty('No project is in this stage.'),{count:here.length})}
-  </div></div>
-  <div class="grid">${card('One list. Everyone sees their own part.',`<div class="wf-roles">${Object.entries(ROLES).map(([k,r])=>`<div><h3>${av(Object.keys(S.people).find(i=>S.people[i][2]===k))}${r.label}</h3><p>${r.does} Opens the app and sees:</p><ul>${SEES[k].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>`)}
-   ${card('Who can do what',`<div class="tablewrap"><table class="who-t"><thead><tr><th>What</th><th>Engineer</th><th>Team lead</th><th>R&amp;D head</th><th>Quality</th></tr></thead><tbody>${RULES.map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(c=>`<td>${c==='No'?'<span class="no">No</span>':c.startsWith('Yes')?`<span class="tag ok">Yes</span>${c.length>3?`<small>${c.slice(4)}</small>`:''}`:c}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="rule" style="padding-top:14px">Management can look at everything and change nothing. Other teams do not use this app, so whoever asked them types in their date. Quality is the one exception: it answers its own requests. Every change is written down with the name of the person who made it. You can see that list on each project page, under History.</p>`,{hint:'The app follows these rules'})}
-   ${card('Words we use',`<dl class="wf-words">
+  const steps=f.groups.map(([title,list],gi)=>{const key='wf:'+wfStage+':'+gi,open=(gi===0)!==openG.has(key),shown=list.filter(x=>!wfOnly||x[2]).length,start=k;k+=list.length;if(!shown)return'';
+    let j=start;const rs=open?list.map(x=>{j++;return wfOnly&&!x[2]?'':`<li class="wf-s"><span class="wf-n">${j}</span><div><div class="wf-t">${esc(x[0])}</div><div class="wf-w">${WHO[x[1]]}</div></div>${x[2]?`<span class="tag w">Needs ${esc(x[2])}</span>`:'<span class="wf-x"></span>'}<span class="wf-d">${x[3]?days(x[3]):''}</span></li>`}).join(''):'';
+    return`<li><button class="sg" data-a="sg" data-k="${key}" aria-expanded="${open}">${ic('chev')}<span>${esc(title)}</span><small>${shown} ${shown===1?'step':'steps'}</small></button></li>`+rs}).join('');
+  const head=`<div class="eyebrow">The path every product follows</div><h1>How a project runs</h1>
+  <p class="lede">Every product goes through the same <b>5 stages</b>, in the same order. At the end of each stage there is a checkpoint. The project only moves on when the R&amp;D head says go.</p>${tabsOf(WFT,wfTab,'wft')}`;
+  if(wfTab==='roles')return head+`<div class="grid">${card('One list. Everyone sees their own part.',`<div class="wf-roles">${Object.entries(ROLES).map(([k,r])=>`<div><h3>${av(Object.keys(S.people).find(i=>S.people[i][2]===k))}${r.label}</h3><p>${r.does} Opens the app and sees:</p><ul>${SEES[k].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>`)}</div>`;
+  if(wfTab==='who')return head+`<div class="grid">   ${card('Who can do what',`<div class="tablewrap"><table class="who-t"><thead><tr><th>What</th><th>Engineer</th><th>Team lead</th><th>R&amp;D head</th><th>Quality</th></tr></thead><tbody>${RULES.map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(c=>`<td>${c==='No'?'<span class="no">No</span>':c.startsWith('Yes')?`<span class="tag ok">Yes</span>${c.length>3?`<small>${c.slice(4)}</small>`:''}`:c}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="rule" style="padding-top:14px">Management can look at everything and change nothing. Other teams do not use this app, so whoever asked them types in their date. Quality is the one exception: it answers its own requests. Every change is written down with the name of the person who made it, under History on each project.</p>`,{hint:'The app follows these rules'})}</div>`;
+  if(wfTab==='rules')return head+`<div class="grid g-2"><div class="stack">${card('The five rules',`<ol class="wf-rules">
+     <li><b>Tick a step when it is done.</b><span>That is the only update anyone has to give.</span></li>
+     <li><b>A date can only move with a reason.</b><span>We note which team caused each lost day.</span></li>
+     <li><b>Stuck on another team? Send a request.</b><span>Write down the date they promise. No date shows in red.</span></li>
+     <li><b>Changing a promised date needs a yes.</b><span>The team lead decides. If the new date is after the checkpoint, the R&amp;D head decides.</span></li>
+     <li><b>A stage ends only at its checkpoint.</b><span>The R&amp;D head chooses: go, go but fix some things, pause, do it again, or stop.</span></li></ol>`)}</div>
+   <div class="stack">${card('Words we use',`<dl class="wf-words" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
      <div><dt>Stage</dt><dd>One big part of the job. There are five.</dd></div>
      <div><dt>Step</dt><dd>One small piece of work inside a stage.</dd></div>
      <div><dt>Checkpoint</dt><dd>The end of a stage. The R&amp;D head looks and says go or not yet.</dd></div>
      <div><dt>Promised date</dt><dd>The day you said it would be done.</dd></div>
      <div><dt>Late</dt><dd>Past the promised date and still not done.</dd></div>
-     <div><dt>Waiting</dt><dd>You cannot go on until another team gives you something.</dd></div></dl>`)}
-   ${card('The five rules',`<ol class="wf-rules">
-     <li><b>Tick a step when it is done.</b><span>That is the only update anyone has to give.</span></li>
-     <li><b>A date can only move with a reason.</b><span>We note which team caused each lost day.</span></li>
-     <li><b>Stuck on another team? Send a request.</b><span>Write down the date they promise. No date shows in red.</span></li>
-     <li><b>Changing a promised date needs a yes.</b><span>The team lead decides. If the new date is after the checkpoint, the R&amp;D head decides.</span></li>
-     <li><b>A stage ends only at its checkpoint.</b><span>The R&amp;D head chooses: go, go but fix some things, pause, do it again, or stop.</span></li></ol>`)}
-   ${card('Watch it work',videoBox(),{hint:'A short video'})}</div>`;
+     <div><dt>Waiting</dt><dd>You cannot go on until another team gives you something.</dd></div></dl>`)}</div></div>`;
+  if(wfTab==='video')return head+`<div class="grid g-2"><div class="stack">${card('Watch it work',videoBox(),{hint:'2 and a half minutes'})}</div><div class="stack">${card('What the video shows',`<ol class="wf-rules"><li><b>The team lead starts a project.</b><span>Four small steps, then it waits for a yes.</span></li><li><b>The R&amp;D head says yes.</b><span>One click.</span></li><li><b>An engineer ticks work.</b><span>The next thing moves up by itself.</span></li><li><b>Quality agrees, the R&amp;D head says go.</b><span>The project moves to the next stage.</span></li></ol>`)}</div></div>`;
+  return head+`<div class="wf-stages" role="group" aria-label="Stages">${FLOW.map((x,i)=>{const c=S.projects.filter(p=>p.stage===i&&p.state!=='stopped').length;return`<button class="wf-st" data-a="wf" data-i="${i}" aria-pressed="${i===wfStage}"><i>${i+1}</i><b>${STAGES[i]}</b><span>${x.line}</span><small>About ${days(x.days)} · ${c?c+(c===1?' project':' projects')+' here now':'no project here now'}</small></button>`}).join('')}</div>
+  <div class="grid g-2"><div class="stack">
+   ${card(`Stage ${wfStage+1}: ${STAGES[wfStage]}`,`<ul class="rows">${steps||''}</ul>${steps?'':empty('No step in this stage needs another team.')}
+     <div class="wf-gate"><i aria-hidden="true"></i><div><b>Checkpoint: ${esc(f.gate)}</b><span>When every step is ticked, ${esc(f.next)}.</span></div></div>`,{count:all.length+' steps',hint:`<button class="btn sm" data-a="wfonly" aria-pressed="${wfOnly}">${wfOnly?'Show all steps':'Only steps that need another team'}</button>`})}
+  </div><div class="stack">
+   ${card('This stage in short',`<div class="wf-facts"><div><b>${all.length}</b><span>steps</span></div><div><b>${ext.length}</b><span>need another team</span></div><div><b>${f.days}</b><span>days, about</span></div></div>`)}
+   ${card('Other teams this stage depends on',Object.keys(teams).length?Object.entries(teams).sort((a,b)=>b[1]-a[1]).map(([d,c])=>`<div class="wf-team">${dav(d)}<span>${esc(d)}</span><b>${c} ${c===1?'step':'steps'}</b></div>`).join(''):empty('None.','R&D can finish this stage on its own.'))}
+   ${card('Projects in this stage now',here.length?here.map(projMini).join(''):empty('No project is in this stage.'),{count:here.length})}
+  </div></div>`;
 }
 
 /* ---------- dialogs ---------- */
@@ -1153,15 +1227,6 @@ function dlgAskGate(p){
 
 /* ---------- pick who you are ---------- */
 const videoBox=()=>`<div class="vid"><video controls preload="metadata" poster="demo-poster.jpg" src="demo.mp4"></video><div class="ta"><button class="btn brand" data-a="playdemo">${ic('play')}Play it live in the app</button><a class="btn" href="#/workflow">Read how it works</a></div><p>The live demo clicks through the app by itself. It starts the demo data again.</p></div>`;
-function welcome(){
-  const by={};Object.entries(S.people).forEach(([id,x])=>(by[x[2]]??=[]).push(id));
-  return`<div class="eyebrow">Stageline · the R&amp;D project tracker</div><h1>Who are you today?</h1>
-  <p class="lede">Pick a name. There is nothing to type and no password. Each person sees only what they need, and can do only what their job allows.</p>
-  <div class="wel"><div class="stack">${card('Pick a name',Object.entries(ROLES).map(([k,r])=>`<div class="who-g"><h3>${r.label}</h3><p>${r.does}</p><div class="who-l">${by[k].map(id=>`<button class="who-b" data-a="pick" data-id="${id}" aria-pressed="${S.seen&&id===me()}">${av(id)}${esc(name(id))}</button>`).join('')}</div></div>`).join(''),{hint:'You can switch any time'})}</div>
-  <div class="stack">${card('See how it works',videoBox(),{hint:'A short video'})}
-   ${card('New here?',`<ol class="wf-rules"><li><b>Pick a name on the left.</b><span>You land on that person's own page.</span></li><li><b>Do the one thing it tells you to start with.</b><span>Tick it when it is done.</span></li><li><b>Stuck? Press "I'm blocked".</b><span>The app tells the right person for you.</span></li></ol>`)}</div></div>`;
-}
-
 /* ---------- quality ---------- */
 function homeQA(){
   const gs=S.gates.filter(g=>g.qa===null),rs=S.requests.filter(r=>r.open&&r.dept==='Quality'),fx=S.issues.filter(i=>i.st!=='done');
@@ -1188,8 +1253,7 @@ function problems(){
   const o=S.issues.filter(i=>i.st!=='done').sort((a,b)=>(a.st==='new'?0:1)-(b.st==='new'?0:1)||a.on-b.on),d=S.issues.filter(i=>i.st==='done'),stop=o.filter(i=>i.sev===SEV[0]).length;
   return`<div class="eyebrow">Things that went wrong</div><h1>Problems</h1>
   <p class="lede">${o.length?`<b>${o.length}</b> ${o.length===1?'problem is':'problems are'} open${stop?`, and <b class="r">${stop}</b> ${stop===1?'stops':'stop'} the work`:''}.`:'No problem is open.'} A test failed, a part does not fit, a tool broke: write it here so it is not forgotten.</p>
-  ${canEdit()?`<div class="h-acts"><button class="btn brand lg" data-a="issue">Report a problem</button></div>`:''}
-  <div class="grid g-2"><div class="stack">${card('Open problems',o.length?o.map(issueRow).join(''):empty('Nothing is broken right now.'),{count:o.length,hint:'New ones first'})}</div>
+  <div class="grid g-2"><div class="stack">${card('Open problems',o.length?o.map(issueRow).join(''):empty('Nothing is broken right now.'),{count:o.length,hint:canEdit()?'<button class="btn sm brand" data-a="issue">Report a problem</button>':'New ones first'})}</div>
   <div class="stack">${card('How a problem moves',`<ol class="wf-rules"><li><b>Anyone reports it.</b><span>One line is enough.</span></li><li><b>The team lead gives it to one person.</b><span>So it always has an owner.</span></li><li><b>That person fixes it and ticks it.</b><span>A problem that stops the work blocks the checkpoint until then.</span></li></ol>`)}
    ${d.length?card('Fixed',d.map(issueRow).join(''),{count:d.length}):''}</div></div>`;
 }
@@ -1197,41 +1261,28 @@ function problems(){
 /* ---------- reports (the delays live here too) ---------- */
 const fmtY=n=>dt(n).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
 const repRows=()=>S.projects.map(p=>[p.name,STAGES[p.stage],p.sd.length+' of '+stepsOf(p).length,p.state==='active'?p.ms+', '+fmtS(p.at):'',openTasks().filter(t=>t.p===p.id&&t.comm<0).length,S.ledger.filter(l=>l.p===p.id).reduce((x,l)=>x+l.to-l.from,0),status(p)]);
+let rTab='all';
 function reports(home){
   const run=S.projects.filter(p=>p.state==='active'),open=openTasks(),late=open.filter(t=>t.comm<0).length,lost=S.ledger.reduce((x,l)=>x+l.to-l.from,0),red=run.filter(p=>status(p).k==='bad').length;
   const prob=S.issues.filter(i=>i.st!=='done').length,ot=open.length?Math.round((open.length-late)/open.length*100):100,mx=Math.max(1,...STAGES.map((_,i)=>run.filter(p=>p.stage===i).length));
   return`<div class="eyebrow">${home?eyebrow():'All the numbers on one page'}</div><h1>${home?greet()+', '+first(me())+'.':'Reports'}</h1>
   <p class="lede">${home?'You can look at everything. You cannot change anything. ':''}The app works these numbers out from the dates and the ticks. Nobody types them in.</p>
   <div class="h-acts"><button class="btn brand" data-a="print">Print or save as PDF</button><button class="btn" data-a="csv">Download for Excel</button></div>
-  <section class="card six" style="margin-top:28px"><div><b>${run.length}</b><span>projects running</span></div><div><b>${red}</b><span>projects late</span></div><div><b>${late}</b><span>tasks late</span></div><div><b>${prob}</b><span>open problems</span></div><div><b>${ot}%</b><span>of open tasks on time</span></div><div><b>${lost}</b><span>days lost so far</span></div></section>
+  ${tabsOf([['all','The numbers'],['days','Where the days went']],rTab,'rt')}
+  ${rTab==='days'?delaysBody():`<section class="card six" style="margin-top:20px"><div><b>${run.length}</b><span>projects running</span></div><div><b>${red}</b><span>projects late</span></div><div><b>${late}</b><span>tasks late</span></div><div><b>${prob}</b><span>open problems</span></div><div><b>${ot}%</b><span>of open tasks on time</span></div><div><b>${lost}</b><span>days lost so far</span></div></section>
   <div class="grid g-2"><div class="stack">${card('Every project on one line',`<div class="tablewrap"><table><thead><tr><th>Project</th><th>Stage</th><th>Steps done</th><th>Next checkpoint</th><th>Late tasks</th><th>Days lost</th><th>Now</th></tr></thead><tbody>${repRows().map((r,i)=>`<tr><td><a href="#/project/${S.projects[i].id}">${esc(r[0])}</a></td><td>${r[1]}</td><td class="m">${r[2]}</td><td>${esc(r[3])||'–'}</td><td class="m${r[4]?' plusd':''}">${r[4]}</td><td class="m${r[5]?' plusd':''}">${r[5]}</td><td>${pill(r[6])}</td></tr>`).join('')}</tbody></table></div>`,{count:S.projects.length})}</div>
    <div class="stack">${card('Projects in each stage',`<div class="bars">${STAGES.map((s,i)=>{const c=run.filter(p=>p.stage===i).length;return`<div class="hb"><span>${s}</span><span class="tr"><i style="width:${c/mx*100}%"></i></span><b>${c}</b></div>`}).join('')}</div>`)}
-    ${card('Work per person this week',`<div class="bars">${S.team.map(id=>{const v=load(id);return`<div class="hb"><span>${esc(name(id))}</span><span class="tr"><i style="width:${Math.min(100,v/15*100)}%${v>12?';background:var(--coral)':''}"></i></span><b>${v}</b></div>`}).join('')}</div>`,{hint:'A full week is 10 points'})}</div></div>
-  <h1 style="font-size:26px;margin-top:48px">Where the days went</h1><p class="lede">Every time a date moves, someone says why. So we always know where the lost days went.</p>${delaysBody()}`;
+    ${card('Work per person this week',`<div class="bars">${S.team.map(id=>{const v=load(id);return`<div class="hb"><span>${esc(name(id))}</span><span class="tr"><i style="width:${Math.min(100,v/15*100)}%${v>12?';background:var(--coral)':''}"></i></span><b>${v}</b></div>`}).join('')}</div>`,{hint:'A full week is 10 points'})}</div></div>`}`;
 }
 
 /* ---------- small windows: search, for you, video, problems, notes ---------- */
 function alerts(){
   const m=me(),o=openTasks(),a=[];
-  if(isEng()){o.filter(t=>t.o===m&&t.fc<0&&!blocked(t)).forEach(t=>a.push(['Late: '+t.t,'#/']));o.filter(t=>t.o===m&&t.fc===0).forEach(t=>a.push(['Due today: '+t.t,'#/']));S.issues.filter(i=>i.o===m&&i.st==='fix').forEach(i=>a.push(['A problem for you to fix: '+i.t,'#/problems']))}
-  if(isLead()){S.approvals.filter(x=>x.goes==='lead').forEach(()=>a.push(['A date change needs your OK','#/']));S.issues.filter(i=>i.st==='new').forEach(i=>a.push(['New problem, nobody has it: '+i.t,'#/problems']));S.requests.filter(r=>r.open&&r.promised===null).forEach(r=>a.push([r.dept+' has given no date: '+r.t,'#/blockers']))}
-  if(isHead()){S.starts.forEach(k=>a.push(['New project waiting for your yes: '+P(k.p).name,'#/']));S.gates.forEach(g=>a.push(['Checkpoint: '+P(g.p).name+(g.qa===null?' (Quality goes first)':''),'#/']));S.approvals.filter(x=>x.goes==='head').forEach(()=>a.push(['A date change needs your OK','#/']))}
-  if(isQA()){S.gates.filter(g=>g.qa===null).forEach(g=>a.push(['Checkpoint waiting for Quality: '+P(g.p).name,'#/']));S.requests.filter(r=>r.open&&r.dept==='Quality').forEach(r=>a.push(['R&D asked: '+r.t,'#/']))}
+  if(isEng()){o.filter(t=>t.o===m&&t.fc<0&&!blocked(t)).forEach(t=>a.push(['Late: '+t.t,'#/project/'+t.p,'r']));o.filter(t=>t.o===m&&t.fc===0).forEach(t=>a.push(['Due today: '+t.t,'#/project/'+t.p,'a']));S.issues.filter(i=>i.o===m&&i.st==='fix').forEach(i=>a.push(['A problem for you to fix: '+i.t,'#/problems','r']))}
+  if(isLead()){S.approvals.filter(x=>x.goes==='lead').forEach(x=>a.push(['A date change needs your OK: '+S.tasks.find(t=>t.id===x.task).t,'#/','a']));S.issues.filter(i=>i.st==='new').forEach(i=>a.push(['New problem, nobody has it: '+i.t,'#/problems','r']));S.requests.filter(r=>r.open&&r.promised===null).forEach(r=>a.push([r.dept+' has given no date: '+r.t,'#/blockers','w']))}
+  if(isHead()){S.starts.forEach(k=>a.push(['New project waiting for your yes: '+P(k.p).name,'#/','a']));S.gates.forEach(g=>a.push(['Checkpoint: '+P(g.p).name+(g.qa===null?' (Quality goes first)':''),'#/','a']));S.approvals.filter(x=>x.goes==='head').forEach(x=>a.push(['A date change needs your OK: '+S.tasks.find(t=>t.id===x.task).t,'#/','a']))}
+  if(isQA()){S.gates.filter(g=>g.qa===null).forEach(g=>a.push(['Checkpoint waiting for Quality: '+P(g.p).name,'#/','a']));S.requests.filter(r=>r.open&&r.dept==='Quality').forEach(r=>a.push(['R&D asked: '+r.t,'#/','w']))}
   return a;
-}
-const closeBtn='<div class="dlg-acts gap"><button type="button" class="btn" data-close>Close</button></div>';
-const wireLinks=()=>dlg.querySelectorAll('.sr a').forEach(a=>a.onclick=()=>dlg.close());
-function dlgSearch(){
-  openDlg(`<h2 id="dlg-h">Search</h2><fieldset style="margin-top:14px"><input type="text" name="q" placeholder="Type a project, a task, a problem, a file or a name" aria-label="Search" autocomplete="off"></fieldset><div class="sr" id="sr"></div>${closeBtn}`,()=>false);
-  const i=dlg.querySelector('[name=q]'),out=dlg.querySelector('#sr'),go=()=>{const q=i.value.trim().toLowerCase();if(!q){out.innerHTML='<p>Start typing. Results show up right away.</p>';return}
-    const hit=s=>s.toLowerCase().includes(q),r=[...S.projects.filter(p=>hit(p.name)).map(p=>[p.name,'Project','#/project/'+p.id]),...S.tasks.filter(t=>hit(t.t)).map(t=>[t.t,'Task · '+first(t.o),'#/project/'+t.p]),...S.issues.filter(x=>hit(x.t)).map(x=>[x.t,'Problem','#/problems']),...S.files.filter(x=>hit(x.n)).map(x=>[x.n,'File','#/project/'+x.p]),...Object.entries(S.people).filter(([,x])=>hit(x[0])).map(([,x])=>[x[0],ROLES[x[2]].label,'#/welcome'])].slice(0,12);
-    out.innerHTML=r.length?r.map(([t,k,h])=>`<a href="${h}">${esc(t)}<small>${esc(k)}</small></a>`).join(''):'<p>Nothing found.</p>';wireLinks()};
-  i.oninput=go;go();i.focus();
-}
-function dlgBell(){
-  const a=alerts();
-  openDlg(`<h2 id="dlg-h">For you</h2><p class="about">${a.length?'These need you, '+first(me())+'.':'Nothing needs you right now.'}</p><div class="sr">${a.map(([t,h])=>`<a href="${h}">${esc(t)}</a>`).join('')}</div>${closeBtn}`,()=>'');
-  wireLinks();
 }
 function dlgVideo(){
   openDlg(`<h2 id="dlg-h">See how it works</h2><p class="about">A short video of the app being used by each kind of person.</p><div class="vid" style="padding:16px 0 0"><video controls autoplay src="demo.mp4" poster="demo-poster.jpg"></video><div class="ta"><button type="button" class="btn brand" id="vlive">${ic('play')}Play it live in the app</button><button type="button" class="btn" data-close>Close</button></div><p>The live demo clicks through the app by itself. It starts the demo data again.</p></div>`,()=>'','wide');
@@ -1290,14 +1341,15 @@ async function playDemo(){
     cur.style.transform=`translate(${r.left+Math.min(r.width/2,70)}px,${r.top+r.height/2}px)`;await sleep(720);
     cur.classList.remove('tap');void cur.getBoundingClientRect();cur.classList.add('tap');await sleep(260);el.click();await sleep(wait)};
   const type=async(sel,text)=>{const el=find(sel);el.focus();for(const ch of text){if(!demoOn)throw 0;el.value+=ch;el.dispatchEvent(new Event('input',{bubbles:true}));await sleep(42)}await sleep(350)};
-  const as=async id=>{await go('[data-a=who]',700);await go(`[data-a=pick][data-id=${id}]`)};
+  const as=async id=>{await go('[data-a=pop][data-k=who]',800);await go(`.pop [data-a=pick][data-id=${id}]`)};
   const tab=txt=>()=>[...document.querySelectorAll('.tabs button')].find(b=>b.textContent===txt);
   try{
-    S=JSON.parse(SEED);norm();undoSnap=null;pTab='work';board=false;pFilter='all';openG.clear();if(dlg.open)dlg.close();document.getElementById('toast').hidden=true;
-    if(location.hash!=='#/welcome')location.hash='#/welcome';render();scrollTo(0,0);cur.style.transform=`translate(${innerWidth*.6}px,${innerHeight*.45}px)`;
+    S=JSON.parse(SEED);norm();undoSnap=null;pTab='work';board=false;pFilter='all';wfTab='path';rTab='all';openPop=null;openG.clear();if(dlg.open)dlg.close();document.getElementById('toast').hidden=true;
+    if(location.hash&&location.hash!=='#/')location.hash='#/';render();scrollTo(0,0);cur.style.transform=`translate(${innerWidth*.6}px,${innerHeight*.45}px)`;
     await tell('Stageline','One simple list for every R&D project. Watch how each person uses it.',3400);
-    await tell('Start','Pick your name. Nothing to type, no password.',1500);
-    await go('[data-a=pick][data-id=kavita]');
+    await tell('R&D head','The app opens as Rajan, the R&D head. He only sees what needs his decision.',3600);
+    await tell('Switch person','Click the name at the top right to become someone else.',1800);
+    await as('kavita');
     await tell('Team lead','Kavita is a team lead. She sees what needs her yes, and who is late.',3200);
     await go('#nav a[href="#/projects"]');
     await tell('Projects','Every project on one page. Red is late, yellow is at risk, green is fine.',3200);
@@ -1343,8 +1395,9 @@ async function playDemo(){
     await tell('Reports','All the numbers on one page. Print it, or open it in Excel.',3400);
     await go('#nav a[href="#/workflow"]');
     await tell('How it works','The whole path, and who can do what, in plain words.',3200);
-    await go('[data-a=who]',700);
-    await tell('Your turn','That is all. Pick a name and try it yourself.',3600);
+    await go('[data-a=pop][data-k=who]',800);
+    await tell('Your turn','That is all. Pick any person and try it yourself.',3600);
+    openPop=null;renderTop();
   }catch(e){if(e)console.error(e)}
   demoOn=false;window.demoDone=true;try{ov.hidePopover()}catch(e){}
 }
@@ -1352,11 +1405,16 @@ document.getElementById('cap-stop').onclick=()=>{demoOn=false;try{document.getEl
 
 /* ---------- clicks ---------- */
 document.addEventListener('click',e=>{
+  if(openPop&&!e.target.closest('.pw')){openPop=null;renderTop()}
+  if(!e.target.closest('#sbox'))sres.hidden=true;
   const b=e.target.closest('[data-a]');if(!b)return;
   const id=b.dataset.id,a=b.dataset.a,t=S.tasks.find(x=>x.id===id);
-  if(a==='who'){location.hash='#/welcome';return}
-  if(a==='pick'){setUser(id);if(location.hash!=='#/')location.hash='#/';else render();scrollTo(0,0);return}
-  if(a==='search')return dlgSearch();if(a==='bell')return dlgBell();if(a==='video')return dlgVideo();if(a==='playdemo')return playDemo();
+  if(a==='pop'){openPop=openPop===b.dataset.k?null:b.dataset.k;renderTop();return}
+  if(a==='popgo'){e.preventDefault();openPop=null;const h=b.getAttribute('href');if(h===location.hash||(h==='#/'&&!location.hash)){render();scrollTo(0,0)}else location.hash=h;return}
+  if(a==='pick'){openPop=null;setUser(id);qIn.value='';sres.hidden=true;if(location.hash&&location.hash!=='#/')location.hash='#/';else render();scrollTo(0,0);return}
+  if(a==='wft'){wfTab=b.dataset.k;render(true);return}
+  if(a==='rt'){rTab=b.dataset.k;render(true);return}
+  if(a==='video')return dlgVideo();if(a==='playdemo')return playDemo();
   if(a==='print')return print();if(a==='csv')return downloadCsv();
   if(a==='pf'){pFilter=b.dataset.k;render(true);return}
   if(a==='ptab'){pTab=b.dataset.k;render(true);return}
@@ -1406,21 +1464,55 @@ document.addEventListener('click',e=>{
 
 /* ---------- render ---------- */
 const HOME={eng:homeEng,lead:homeLead,head:homeHead,qa:homeQA,view:()=>reports(true)};
-function render(quiet){
-  let [view,arg]=location.hash.replace(/^#\/?/,'').split('/');if(!S.seen)view='welcome';
-  const role=ROLES[S.role],blk=S.requests.filter(r=>r.open).length,prob=S.issues.filter(i=>i.st!=='done').length,al=alerts();
-  document.body.classList.toggle('gate',!S.seen);
-  const items=[['',role.home,role.icon],['projects','Projects','flag'],['blockers','Waiting on others','wait',blk],['problems','Problems','alert',prob],['reports','Reports','hist'],['workflow','How it works','flag']];
+let openPop=null;
+const qIn=document.getElementById('q'),sres=document.getElementById('sres');
+function bellPop(){const a=alerts();return`<div class="pop"><div class="ph">For you, ${esc(first(me()))}</div>${a.length?a.map(([t,h,k])=>`<a class="pi" data-a="popgo" href="${h}"><span class="dot ${k||''}"></span><span>${esc(t)}</span></a>`).join(''):'<p class="pe">Nothing needs you right now.</p>'}</div>`}
+function whoPop(){const order=['head','lead','eng','qa','view'],ids=Object.keys(S.people).sort((a,b)=>order.indexOf(S.people[a][2])-order.indexOf(S.people[b][2]));
+  return`<div class="pop"><div class="who-now"><b>${esc(name(me()))} · ${ROLES[S.role].label}</b>${ROLES[S.role].does}</div><div class="ph">Switch to</div>${ids.map(id=>`<button class="pi" data-a="pick" data-id="${id}" aria-current="${id===me()}">${av(id)}<span><b>${esc(name(id))}</b><small>${ROLES[S.people[id][2]].label}</small></span>${id===me()?ic('check'):''}</button>`).join('')}</div>`}
+function renderTop(){
+  const [view]=location.hash.replace(/^#\/?/,'').split('/'),role=ROLES[S.role],blk=S.requests.filter(r=>r.open).length,prob=S.issues.filter(i=>i.st!=='done').length,al=alerts();
+  const items=[['',role.home,role.icon],['projects','Projects','flag'],['blockers','Waiting on others','wait',blk],['problems','Problems','alert',prob],['reports','Reports','hist'],['workflow','How it works','cal']];
   if(S.role==='view')items.splice(4,1);
-  document.getElementById('nav').innerHTML=items.map(([k,label,i,c])=>`<a href="#/${k}" ${(view||'')===k||(k==='projects'&&view==='project')||(k==='reports'&&view==='delays')?'aria-current="page"':''}>${ic(i)}${label}${c?`<span class="c">${c}</span>`:''}</a>`).join('');
-  document.getElementById('tools').innerHTML=`<button type="button" class="ib" data-a="search" aria-label="Search" title="Search">${ic('search')}</button><button type="button" class="ib" data-a="bell" aria-label="For you: ${al.length}" title="For you">${ic('bell')}${al.length?`<span class="c">${al.length}</span>`:''}</button><button type="button" class="ib demo" data-a="video" title="See how it works">${ic('play')}<span>Watch demo</span></button>`;
-  document.getElementById('roles').innerHTML=`<button type="button" data-a="who" aria-pressed="true" title="Switch to another person">${av(me())}<span><b>${esc(name(me()))}</b><small>${role.label}</small></span>${ic('down')}</button>`;
+  document.getElementById('nav').innerHTML=items.map(([k,label,i,c])=>`<a href="#/${k}" ${(view||'')===k||(k==='projects'&&view==='project')||(k==='reports'&&view==='delays')?'aria-current="page"':''}>${ic(i)}<span>${label}</span>${c?`<span class="c">${c}</span>`:''}</a>`).join('');
+  document.getElementById('tools').innerHTML=`<div class="pw"><button type="button" class="ib" data-a="pop" data-k="bell" aria-expanded="${openPop==='bell'}" aria-label="For you: ${al.length}" title="For you">${ic('bell')}${al.length?`<span class="c">${al.length}</span>`:''}</button>${openPop==='bell'?bellPop():''}</div><button type="button" class="ib demo" data-a="video" title="See how it works">${ic('play')}<span>Watch demo</span></button>`;
+  document.getElementById('roles').innerHTML=`<button type="button" class="who" data-a="pop" data-k="who" aria-expanded="${openPop==='who'}" title="Switch to another person">${av(me())}<span><b>${esc(name(me()))}</b><small>${role.label}</small></span>${ic('down')}</button>${openPop==='who'?whoPop():''}`;
+  const vis=S.visited||[],next=TOUR.find(id=>!vis.includes(id));
+  document.getElementById('tour').innerHTML=`<div class="tour"><b>See it through every role</b><p>Start with the R&amp;D head, then follow the work down.</p><ol>${TOUR.map(id=>`<li class="${id===me()?'now':''}"><button data-a="pick" data-id="${id}">${av(id,'sm')}<span>${esc(first(id))}<small>${ROLES[S.people[id][2]].label}</small></span>${vis.includes(id)&&id!==me()?ic('check'):''}</button></li>`).join('')}</ol>${next?`<button class="btn sm brand" data-a="pick" data-id="${next}">Next: ${esc(first(next))} ${ic('arrow')}</button>`:''}</div>`;
   const cur=document.querySelector('#nav [aria-current]'),nv=document.getElementById('nav');if(cur&&nv.scrollWidth>nv.clientWidth)nv.scrollLeft=cur.offsetLeft-nv.offsetLeft-12;
+}
+function render(quiet){
+  let [view,arg]=location.hash.replace(/^#\/?/,'').split('/');if(view==='welcome')view='';
+  renderTop();
   const app=document.getElementById('app');
   app.classList.toggle('fresh',!quiet);
-  app.innerHTML=view==='welcome'?welcome():view==='projects'?projects():view==='project'?project(arg):view==='blockers'?blockers():view==='problems'?problems():view==='reports'||view==='delays'?reports():view==='workflow'?workflow():HOME[S.role]();
+  app.innerHTML=view==='projects'?projects():view==='project'?project(arg):view==='blockers'?blockers():view==='problems'?problems():view==='reports'||view==='delays'?reports():view==='workflow'?workflow():HOME[S.role]();
   document.title=(app.querySelector('h1')?.textContent||'')+' · Stageline';save();
 }
+const PAGES=[['Projects','#/projects'],['Waiting on others','#/blockers'],['Problems','#/problems'],['Reports','#/reports'],['How it works','#/workflow']];
+function hits(q){
+  const hit=x=>x.toLowerCase().includes(q),r=[];
+  S.projects.filter(p=>hit(p.name)).forEach(p=>r.push(['flag',p.name,'Project · '+STAGES[p.stage]+' · '+status(p).w,'#/project/'+p.id]));
+  Object.entries(S.people).filter(([,x])=>hit(x[0])||hit(ROLES[x[2]].label)).forEach(([id,x])=>r.push(['users',x[0],ROLES[x[2]].label+' · switch to this person',null,id]));
+  S.tasks.filter(t=>!t.done&&hit(t.t)).forEach(t=>r.push(['check',t.t,'Task · '+first(t.o)+' · '+P(t.p).name,'#/project/'+t.p]));
+  S.issues.filter(x=>hit(x.t)).forEach(x=>r.push(['alert',x.t,'Problem · '+P(x.p).name,'#/problems']));
+  S.requests.filter(x=>x.open&&(hit(x.t)||hit(x.dept))).forEach(x=>r.push(['wait',x.t,'Asked of '+x.dept+' · '+P(x.p).name,'#/blockers']));
+  S.files.filter(x=>hit(x.n)).forEach(x=>r.push(['file',x.n,'File · '+P(x.p).name,'#/project/'+x.p]));
+  PAGES.filter(([w])=>hit(w)).forEach(([w,h])=>r.push(['arrow',w,'Page','#'+h.slice(1)]));
+  return r.slice(0,10);
+}
+function showHits(){
+  const q=qIn.value.trim().toLowerCase();
+  if(!q){sres.innerHTML=`<div class="ph">Try</div>${['Aero','Kavita','fan','Sourcing'].map(w=>`<button class="pi" data-try="${w}"><span class="kd">${ic('search')}</span><span>${w}</span></button>`).join('')}`;sres.hidden=false;return}
+  const r=hits(q);
+  sres.innerHTML=r.length?`<div class="ph">${r.length} found</div>`+r.map(([i,t,k,h,id],n)=>h?`<a class="pi${n?'':' sel'}" href="${h}"><span class="kd">${ic(i)}</span><span><b>${esc(t)}</b><small>${esc(k)}</small></span></a>`:`<button class="pi${n?'':' sel'}" data-a="pick" data-id="${id}"><span class="kd">${ic(i)}</span><span><b>${esc(t)}</b><small>${esc(k)}</small></span></button>`).join(''):`<p class="pe">Nothing found for "${esc(q)}". Try a project name, like Aero.</p>`;
+  sres.hidden=false;
+}
+qIn.addEventListener('input',showHits);qIn.addEventListener('focus',showHits);
+qIn.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();sres.querySelector('.pi:not([data-try])')?.click()}if(e.key==='Escape'){qIn.value='';sres.hidden=true;qIn.blur()}});
+sres.addEventListener('click',e=>{const t=e.target.closest('[data-try]');if(t){qIn.value=t.dataset.try;qIn.focus();showHits();return}
+  const a=e.target.closest('a.pi');if(!a)return;e.preventDefault();sres.hidden=true;qIn.value='';qIn.blur();const h=a.getAttribute('href');if(h===location.hash){render();scrollTo(0,0)}else location.hash=h});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&openPop){openPop=null;renderTop()}
+  if(e.key==='/'&&!dlg.open&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();qIn.focus()}});
 addEventListener('hashchange',()=>{render();scrollTo(0,0)});
 norm();render();
 if(new URLSearchParams(location.search).has('autoplay'))setTimeout(playDemo,1200);

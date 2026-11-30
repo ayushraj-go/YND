@@ -14,13 +14,14 @@ Then open http://localhost:4173/
 
 ## What is inside
 
-- **Pick a name, no password.** Five kinds of people: Engineer, Team lead, R&D head, Quality, Management. Each sees their own page and can do only what their job allows.
+- **Opens as the R&D head, no password.** The left menu has a "See it through every role" card: Rajan (R&D head), then Kavita (Team lead), Aarav (Engineer), Meera (Quality), Arjun (Management). Click the person at the top right to switch to anyone. Each person sees their own page and can do only what their job allows.
+- **Search and alerts.** Search finds projects, tasks, problems and people (press `/`, then Enter opens the first result). The bell lists what needs you and goes straight to that project.
 - **Five stages, the same steps for every project.** Idea, First build, Testing, Trial batch, Launch. Each project page shows the steps of its stage, who does each one and which other team it needs.
 - **Start a project in four small steps.** The R&D head has to say yes before it starts.
 - **Checkpoints.** The team lead asks when every step and task is ticked. At Testing, Quality agrees first. Then the R&D head decides.
 - **Waiting on others, Problems, Reports.** Requests to other teams, a simple problem list, and all the numbers on one page (print or download for Excel).
 - **Parts, files and meeting notes** live with each project.
-- **How it works** page: the whole path and a "who can do what" table.
+- **How it works**, one page per tab: the 5 stages, who sees what, who can do what, rules and words, and the video.
 
 ## The demo video
 
